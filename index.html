@@ -28,7 +28,6 @@
       border-color: #38bdf8;
       box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
     }
-    /* Custom scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0f172a; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
@@ -42,13 +41,13 @@
       <div>
         <div class="flex items-center gap-2">
           <span class="px-2.5 py-0.5 text-xs font-bold bg-sky-500/20 text-sky-400 rounded-full border border-sky-500/30">KPI ANALYZER PRO</span>
-          <span class="text-xs text-slate-400">Auto-Calculator & WA Report Generator</span>
+          <span class="text-xs text-slate-400">Skema Poin Proporsional (95% – 100%)</span>
         </div>
         <h1 class="text-xl md:text-2xl font-extrabold text-white mt-1 tracking-tight">ANALISA PENCAPAIAN KPI TOKO</h1>
       </div>
       <div class="flex flex-wrap gap-2 w-full md:w-auto">
         <button onclick="loadPreset('latest')" class="px-3 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700 rounded-lg transition">
-          Muat Data Terbaru (09 Des)
+          Muat Data Contoh (09 Des)
         </button>
         <button onclick="resetForm()" class="px-3 py-2 text-xs font-semibold bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 border border-rose-800/50 rounded-lg transition">
           Reset Angka
@@ -91,12 +90,12 @@
           <span>📊</span> Input Target & Aktual KPI
         </h2>
         <div class="text-xs text-slate-400">
-          *Masukkan angka tanpa titik/koma ribuan (otomatis terhitung)
+          *Poin Proporsional aktif otomatis pada rentang Ach <strong class="text-sky-400">95% – 100%</strong>
         </div>
       </div>
 
       <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse min-w-[850px]">
+        <table class="w-full text-left border-collapse min-w-[880px]">
           <thead>
             <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400 bg-slate-900/50">
               <th class="py-3 px-3">Kriteria KPI</th>
@@ -105,7 +104,7 @@
               <th class="py-3 px-2 text-right w-36">Aktual</th>
               <th class="py-3 px-2 text-center w-24">Ach (%)</th>
               <th class="py-3 px-2 text-center w-28">Status</th>
-              <th class="py-3 px-2 text-center w-20">Poin</th>
+              <th class="py-3 px-2 text-center w-24">Poin</th>
               <th class="py-3 px-2 text-right w-32">Gap ke 100%</th>
               <th class="py-3 px-3 text-right w-32">Target / Hari</th>
             </tr>
@@ -118,8 +117,8 @@
               <td class="py-3 px-3 text-white">TOTAL SKOR SEMENTARA</td>
               <td class="py-3 px-2 text-center text-sky-400" id="totalKontribusi">100,00</td>
               <td colspan="4" class="py-3 px-2 text-right text-slate-400 text-xs font-normal">Total Poin KPI Ach Terkumpul:</td>
-              <td class="py-3 px-2 text-center text-lg text-emerald-400" id="totalPoinDisplay">0,05</td>
-              <td colspan="2" class="py-3 px-3 text-right text-xs text-amber-400" id="poinTertahanDisplay">Tertahan: 99,95 poin</td>
+              <td class="py-3 px-2 text-center text-lg text-emerald-400" id="totalPoinDisplay">0,09</td>
+              <td colspan="2" class="py-3 px-3 text-right text-xs text-amber-400" id="poinTertahanDisplay">Tertahan: 99,91 poin</td>
             </tr>
           </tfoot>
         </table>
@@ -138,8 +137,9 @@
             <!-- Injected via JS -->
           </div>
         </div>
-        <div class="mt-5 pt-4 border-t border-slate-800 flex justify-between items-center text-xs text-slate-400">
-          <span>Aturan Insentif: GOOD (95-99,9%), BEST (100-149,9%), EXCELLENT (≥150%)</span>
+        <div class="mt-5 pt-4 border-t border-slate-800 text-xs text-slate-400 space-y-1">
+          <div>• <strong>GOOD (95% – 99,99%):</strong> Poin dihitung proporsional = <code>((Ach - 95) / 5) × Bobot</code></div>
+          <div>• <strong>BEST (100% – 149,99%) & EXCELLENT (≥150%):</strong> Poin penuh 100% sesuai bobot</div>
         </div>
       </div>
 
@@ -164,7 +164,6 @@
   </div>
 
   <script>
-    // Konfigurasi Strategi Per Kriteria
     const strategies = {
       'DRY OFFLINE': 'Genjot cross-selling item promo Paling Murah, tebus murah, dan produk kebutuhan rumah tangga bernilai tinggi saat transaksi di kasir.',
       'FOOD OFFLINE': 'Maksimalkan penawaran impulse buying di kasir (Saybread/roti, minuman dingin chiller, es krim, snack) serta pastikan display selalu full facing.',
@@ -174,7 +173,6 @@
       'VIRTUAL FEE BASE': 'Wajibkan kasir menawarkan pembayaran tagihan rutin (listrik/token PLN, PDAM, BPJS, cicilan multifinance, dan top-up e-wallet) ke setiap pelanggan.'
     };
 
-    // Data Default (Sesuai Gambar Terakhir 09/12/2026)
     let kpiItems = [
       { id: 'A', name: 'DRY OFFLINE', unit: 'Rp', contrib: 82.31, target: 8553140, actual: 7872900 },
       { id: 'B', name: 'FOOD OFFLINE', unit: 'Rp', contrib: 11.43, target: 1118180, actual: 974719 },
@@ -233,7 +231,6 @@
     }
 
     function calculateAll() {
-      // Hitung sisa hari dari tanggal update
       const dateStr = document.getElementById('tglUpdate').value;
       let sisaHari = 1;
       let totalHariBulan = 31;
@@ -279,8 +276,9 @@
         } else if (ach >= 95) {
           status = 'GOOD';
           badgeHtml = '<span class="px-2 py-0.5 text-[10px] font-bold bg-sky-500/20 text-sky-300 rounded border border-sky-500/30">GOOD</span>';
-          // Jika GOOD (95-99.9%), poin parsial 0.05 (atau 5% dari kontribusi jika > 1)
-          poin = item.contrib <= 1 ? 0.05 : Number((item.contrib * 0.05).toFixed(2));
+          // Rumus Proporsional Linear untuk rentang 95% - 100%
+          const ratio = (ach - 95) / 5;
+          poin = Number((ratio * item.contrib).toFixed(2));
         }
 
         totalPoin += poin;
@@ -295,13 +293,20 @@
         const daily100 = gap100 > 0 ? Math.ceil(gap100 / sisaHari) : 0;
         const daily150 = gap150 > 0 ? Math.ceil(gap150 / sisaHari) : 0;
 
-        // Update DOM Row
         const achEl = document.getElementById(`ach_${idx}`);
         achEl.innerText = formatNum(ach, 2) + '%';
         achEl.className = `py-2.5 px-2 text-center font-bold ${ach >= 100 ? 'text-emerald-400' : ach >= 95 ? 'text-sky-400' : 'text-rose-400'}`;
 
         document.getElementById(`status_${idx}`).innerHTML = badgeHtml;
-        document.getElementById(`poin_${idx}`).innerText = poin > 0 ? formatNum(poin, 2) : '-';
+        
+        if (poin > 0) {
+          const pctPoin = item.contrib > 0 ? Math.round((poin / item.contrib) * 100) : 0;
+          document.getElementById(`poin_${idx}`).innerHTML = status === 'GOOD' 
+            ? `<div>${formatNum(poin, 2)}</div><div class="text-[10px] text-sky-400 font-normal">(${pctPoin}% bobot)</div>`
+            : formatNum(poin, 2);
+        } else {
+          document.getElementById(`poin_${idx}`).innerText = '-';
+        }
 
         if (gap100 > 0) {
           document.getElementById(`gap100_${idx}`).innerText = (item.unit === 'Rp' ? 'Rp ' : '') + formatNum(gap100, 0) + (item.unit === 'Trx' ? ' Trx' : '');
@@ -316,7 +321,7 @@
           ach,
           status,
           poin,
-          unearnedPoin: Number((item.contrib - poin).toFixed(2)),
+          unearnedPoin: Number(Math.max(0, item.contrib - poin).toFixed(2)),
           gap95,
           gap100,
           gap150,
@@ -342,9 +347,7 @@
     }
 
     function generateReports(items, meta) {
-      // Filter item yang belum dapat poin penuh (< 100%)
       const notFullItems = items.filter(i => i.ach < 100);
-      // Urutkan berdasarkan poin tertahan terbesar (prioritas utama)
       const priorityItems = [...notFullItems].sort((a, b) => b.unearnedPoin - a.unearnedPoin);
 
       // 1. Visual Summary Card
@@ -358,10 +361,11 @@
           <div class="p-3 bg-slate-900/90 border border-slate-800 rounded-xl">
             <div class="flex justify-between items-center">
               <span class="font-bold text-white text-xs">Prioritas ${i + 1}: ${item.id}. ${item.name}</span>
-              <span class="text-xs font-bold text-amber-400">Potensi +${formatNum(item.unearnedPoin, 2)} poin</span>
+              <span class="text-xs font-bold text-amber-400">Sisa Potensi +${formatNum(item.unearnedPoin, 2)} poin</span>
             </div>
             <div class="text-xs text-slate-400 mt-1">
-              Ach: <strong class="text-rose-400">${formatNum(item.ach, 2)}%</strong> &bull; 
+              Ach: <strong class="${item.status === 'GOOD' ? 'text-sky-400' : 'text-rose-400'}">${formatNum(item.ach, 2)}%</strong> 
+              ${item.status === 'GOOD' ? `(Dapat ${formatNum(item.poin, 2)} poin proporsional)` : ''} &bull; 
               Kurang ke 100%: <strong class="text-slate-200">${item.unit === 'Rp' ? 'Rp ' : ''}${formatNum(item.gap100)} ${item.unit === 'Trx' ? 'Trx' : ''}</strong> &bull; 
               Target Harian: <strong class="text-sky-400">${item.unit === 'Rp' ? 'Rp ' : ''}${formatNum(item.daily100)}/hari</strong>
             </div>
@@ -378,8 +382,10 @@
           const gapText = item.unit === 'Rp'
             ? `kurang Rp ${formatNum(item.gap95)} ke 95% / kurang Rp ${formatNum(item.gap100)} ke 100%`
             : `kurang ${formatNum(item.gap100)} transaksi untuk tembus 100%`;
-          const statusNote = item.status === 'GOOD' ? `baru masuk GOOD ${formatNum(item.poin, 2)} poin, ` : '';
-          listTidakDapat += `${idx + 1}. ${item.id}. ${item.name} (${formatNum(item.unearnedPoin, 2)} poin) – Ach ${formatNum(item.ach, 2)}% (${statusNote}${gapText})\n`;
+          const statusNote = item.status === 'GOOD' 
+            ? `baru masuk GOOD proporsional ${formatNum(item.poin, 2)} poin, ` 
+            : '';
+          listTidakDapat += `${idx + 1}. ${item.id}. ${item.name} (kurang ${formatNum(item.unearnedPoin, 2)} poin) – Ach ${formatNum(item.ach, 2)}% (${statusNote}${gapText})\n`;
         });
       }
 
@@ -401,18 +407,15 @@
       });
       listPerbaikan += `${activeStrategies.length + 1}. Pastikan akurasi stok fisik sesuai sistem agar tidak terjadi cancel order pada transaksi online.`;
 
-      // Hitung komitmen mingguan (ambil kategori yang gap-nya paling realistis dikejar dalam 7 hari)
       let komitmenTambah = 0;
       let komitmenNama = [];
       priorityItems.forEach(item => {
-        // Jika kebutuhan 7 hari masih masuk akal atau gap kecil (< 45% dari target bulanan)
         if (item.ach >= 75 || item.gap100 <= (item.target * 0.35)) {
           komitmenTambah += item.unearnedPoin;
           komitmenNama.push(`${item.name} (+${formatNum(item.unearnedPoin, 2)})`);
         }
       });
 
-      // Fallback jika semua masih jauh, ambil 2 prioritas teratas
       if (komitmenTambah === 0 && priorityItems.length > 0) {
         priorityItems.slice(0, 2).forEach(item => {
           komitmenTambah += item.unearnedPoin;
@@ -485,7 +488,6 @@ Target Tambahan: +${formatNum(komitmenTambah, 2)} poin (${komitmenNama.length > 
       }
     }
 
-    // Inisialisasi awal
     renderTable();
     calculateAll();
   </script>
