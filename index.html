@@ -2,211 +2,389 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Generator Analisa KPI Toko - Baba Nasrul</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060b16" />
+  <title>KPI Toko Analyzer — Baba Nasrul Developer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='32,3 58,18 58,46 32,61 6,46 6,18' fill='%23071120' stroke='url(%23g)' stroke-width='4'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='22' fill='url(%23g)'%3EBN%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    :root {
+      color-scheme: dark;
+    }
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: #0b1120;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #060b16;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.06), transparent 32%);
       color: #e2e8f0;
+      -webkit-tap-highlight-color: transparent;
     }
     .card-dark {
-      background: linear-gradient(145deg, #111827, #0f172a);
-      border: 1px solid #1e293b;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      background: linear-gradient(160deg, rgba(17, 24, 39, 0.96), rgba(10, 16, 30, 0.98));
+      border: 1px solid rgba(51, 65, 85, 0.55);
+      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.65);
     }
     .input-dark {
-      background-color: #020617;
-      border: 1px solid #334155;
+      background-color: #040914;
+      border: 1px solid #283548;
       color: #f8fafc;
-      transition: all 0.2s;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .input-dark::placeholder {
+      color: #475569;
     }
     .input-dark:focus {
       outline: none;
       border-color: #38bdf8;
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+    /* Sembunyikan spinner angka bawaan agar input HP & Desktop bersih */
+    input[type='number']::-webkit-inner-spin-button,
+    input[type='number']::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type='number'] {
+      -moz-appearance: textfield;
+    }
+    .logo-glow {
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.35));
+    }
+    .pb-safe {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    ::-webkit-scrollbar-track { background: #070d19; }
+    ::-webkit-scrollbar-thumb { background: #293548; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b4c66; }
   </style>
 </head>
-<body class="min-h-screen p-3 md:p-6">
+<body class="min-h-screen overflow-x-hidden px-3 pt-3 pb-24 md:px-5 md:pt-5 lg:px-6 lg:pb-8">
 
-  <div class="max-w-7xl mx-auto space-y-6">
-    <!-- Header -->
-    <div class="card-dark rounded-2xl p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-l-4 border-l-sky-500">
-      <div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2.5 py-0.5 text-xs font-bold bg-sky-500/20 text-sky-400 rounded-full border border-sky-500/30">KPI ANALYZER PRO</span>
-          <span class="text-xs text-slate-400">SPD &bull; Target 1 Bulan &bull; Akm Aktual &bull; Selisih &bull; Target Perhari</span>
-        </div>
-        <h1 class="text-xl md:text-2xl font-extrabold text-white mt-1 tracking-tight">ANALISA PENCAPAIAN KPI TOKO</h1>
-      </div>
-      <div class="flex flex-wrap gap-2 w-full md:w-auto">
-        <button onclick="loadPreset('gambar19')" class="px-3 py-2 text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 rounded-lg transition">
-          Contoh Gambar (19 Des)
-        </button>
-        <button onclick="loadPreset('data09')" class="px-3 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700 rounded-lg transition">
-          Data 09 Des (6 Kriteria)
-        </button>
-        <button onclick="resetForm()" class="px-3 py-2 text-xs font-semibold bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 border border-rose-800/50 rounded-lg transition">
-          Reset Angka
-        </button>
-      </div>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 -translate-y-2">
+    <div class="px-4 py-2 rounded-full bg-slate-900/95 border border-emerald-500/40 text-emerald-300 text-xs font-semibold shadow-xl backdrop-blur-md flex items-center gap-2 whitespace-nowrap">
+      <span id="toastIcon">✅</span>
+      <span id="toastMsg">Berhasil</span>
     </div>
+  </div>
 
-    <!-- Pengaturan Umum -->
-    <div class="card-dark rounded-2xl p-5">
-      <h2 class="text-sm font-bold uppercase tracking-wider text-sky-400 mb-4 flex items-center gap-2">
-        <span>⚙️</span> Pengaturan Tanggal Update, Hari Kerja & Identitas Toko
-      </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4">
-        <div class="lg:col-span-2">
-          <label class="block text-xs font-medium text-slate-400 mb-1">Kode & Nama Toko</label>
-          <input type="text" id="namaToko" value="TCPD RUKO PROMINENT NO 17-18" oninput="calculateAll()" class="input-dark w-full px-3 py-2 rounded-lg text-sm font-semibold" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">Tgl Update</label>
-          <input type="date" id="tglUpdate" value="2026-12-19" onchange="onDateChange()" class="input-dark w-full px-3 py-2 rounded-lg text-sm font-semibold" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">Mode Input</label>
-          <select id="modeInput" onchange="onModeChange()" class="input-dark w-full px-2.5 py-2 rounded-lg text-xs font-semibold">
-            <option value="spd" selected>Target SPD & Aktual</option>
-            <option value="full">Target 1 Bln & Akm Aktual</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">Hari Berjalan</label>
-          <input type="number" id="hariBerjalan" min="1" max="31" value="19" oninput="calculateAll()" class="input-dark w-full px-3 py-2 rounded-lg text-sm font-semibold text-center" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">Hari Kerja</label>
-          <input type="number" id="hariKerja" min="1" max="31" value="31" oninput="calculateAll()" class="input-dark w-full px-3 py-2 rounded-lg text-sm font-semibold text-center" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">Poin KPI Proses</label>
-          <input type="text" id="kpiProses" placeholder="Contoh: 85,50" oninput="calculateAll()" class="input-dark w-full px-3 py-2 rounded-lg text-sm font-semibold" />
-        </div>
-      </div>
+  <div class="max-w-7xl mx-auto space-y-4 lg:space-y-5">
 
-      <!-- Strip Info Hari & Rumus -->
-      <div class="mt-4 pt-4 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-        <div class="bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-2.5 flex justify-between items-center">
-          <span class="text-slate-400">Hari Berjalan / Kerja</span>
-          <span class="font-bold text-sky-400"><span id="hariBerjalanDisplay">19</span> / <span id="hariKerjaDisplay">31</span> hari</span>
-        </div>
-        <div class="bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-2.5 flex justify-between items-center">
-          <span class="text-slate-400">Sisa Hari Kerja</span>
-          <span class="font-extrabold text-emerald-400 text-sm"><span id="sisaHariDisplay">12</span> hari</span>
-        </div>
-        <div class="bg-indigo-950/40 border border-indigo-500/30 rounded-xl px-4 py-2.5 flex justify-between items-center">
-          <div>
-            <div class="text-indigo-300 font-semibold">% PAR Ideal (S/D)</div>
-            <div class="text-[10px] text-slate-400" id="parBesokPctDisplay">Besok: 64,52%</div>
+    <!-- Header & Logo Baba Nasrul Developer -->
+    <header class="card-dark rounded-2xl p-4 lg:px-6 lg:py-4 border-t-2 border-t-sky-500/70">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Brand Logo + Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Custom SVG Logo Baba Nasrul Developer -->
+          <div class="flex items-center gap-2.5 shrink-0">
+            <svg class="w-10 h-10 lg:w-11 lg:h-11 logo-glow shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Baba Nasrul Developer">
+              <defs>
+                <linearGradient id="bnGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="55%" stop-color="#22d3ee" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+                <linearGradient id="bnBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0f1d33" />
+                  <stop offset="100%" stop-color="#050b16" />
+                </linearGradient>
+              </defs>
+              <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="url(#bnBg)" stroke="url(#bnGrad)" stroke-width="2.8" stroke-linejoin="round" />
+              <polygon points="32,9 51,20 51,44 32,55 13,44 13,20" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="1" stroke-linejoin="round" />
+              <!-- Monogram BN Futuristik -->
+              <path d="M18 42V22H26.8C29.7 22 31.5 23.6 31.5 26.2C31.5 28.1 30.5 29.4 28.9 30C30.9 30.5 32.1 32 32.1 34.4C32.1 37.6 29.9 42 26.4 42H18ZM22.2 29.2H26.1C27.2 29.2 27.8 28.4 27.8 27.2C27.8 26 27.2 25.3 26.1 25.3H22.2V29.2ZM22.2 38.6H26C27.3 38.6 28.1 37.6 28.1 35.8C28.1 34.1 27.3 32.9 26 32.9H22.2V38.6Z" fill="url(#bnGrad)" />
+              <path d="M35.5 42V22H39.4L44.2 33.4V22H48V42H44.3L39.3 30.1V42H35.5Z" fill="#f8fafc" />
+              <!-- Aksen circuit dot -->
+              <circle cx="32" cy="11.5" r="2" fill="#38bdf8" />
+              <circle cx="32" cy="52.5" r="2" fill="#10b981" />
+            </svg>
+            <div class="leading-none">
+              <div class="text-sm lg:text-base font-black tracking-[0.1em] text-transparent bg-clip-text bg-gradient-to-r from-white via-sky-100 to-cyan-300">
+                BABA NASRUL
+              </div>
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span class="text-[9px] lg:text-[10px] font-bold tracking-[0.26em] text-emerald-400 uppercase">Developer</span>
+              </div>
+            </div>
           </div>
-          <span class="font-extrabold text-indigo-300 text-base" id="parPctDisplay">61,29%</span>
+
+          <!-- Divider + App Title (Desktop) -->
+          <div class="hidden md:block h-9 w-px bg-slate-700/70 mx-1"></div>
+          <div class="hidden md:block min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="text-base lg:text-lg font-extrabold text-white tracking-tight truncate">ANALISA KPI TOKO</h1>
+              <span class="px-2 py-0.5 text-[10px] font-bold bg-sky-500/15 text-sky-400 rounded-full border border-sky-500/30">PRO</span>
+            </div>
+            <p class="text-[11px] text-slate-400 truncate">Kalkulator Target PAR, Selisih, Target Perhari & Generator WA</p>
+          </div>
         </div>
-        <div class="bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-2.5 flex flex-col justify-center text-[11px] text-slate-400">
-          <div><strong class="text-slate-200">Selisih</strong> = Akm Aktual − Target 1 Bulan</div>
-          <div><strong class="text-slate-200">Target Perhari</strong> = Selisih ÷ Sisa Hari</div>
+
+        <!-- Compact Header Actions -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Subtle Preset Dropdown -->
+          <div class="relative">
+            <button id="presetBtn" onclick="togglePresetMenu(event)" class="px-2.5 lg:px-3 py-2 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/80 rounded-xl transition flex items-center gap-1">
+              <span>Contoh</span>
+              <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+            </button>
+            <div id="presetMenu" class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden z-40">
+              <div class="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-800">Muat Data Contoh</div>
+              <button onclick="loadPreset('gambar19')" class="w-full text-left px-3 py-2.5 text-xs hover:bg-slate-800 transition text-slate-200 border-b border-slate-800/60">
+                <div class="font-semibold text-amber-300">Contoh Excel (19 Des)</div>
+                <div class="text-[10px] text-slate-400">Dry Offline SPD 8jt / Akt 7jt</div>
+              </button>
+              <button onclick="loadPreset('data09')" class="w-full text-left px-3 py-2.5 text-xs hover:bg-slate-800 transition text-slate-200">
+                <div class="font-semibold text-sky-300">Data 09 Des (6 Kriteria)</div>
+                <div class="text-[10px] text-slate-400">Rata-rata SPD 9 hari berjalan</div>
+              </button>
+            </div>
+          </div>
+
+          <button onclick="resetForm()" class="px-2.5 lg:px-3 py-2 text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 rounded-xl transition flex items-center gap-1" title="Bersihkan angka Target & Aktual">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+            <span class="hidden sm:inline">Bersihkan</span>
+          </button>
         </div>
       </div>
-    </div>
 
-    <!-- Tabel Utama KPI -->
-    <div class="card-dark rounded-2xl p-5 overflow-hidden">
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-sky-400 flex items-center gap-2">
-          <span>📊</span> Perhitungan KPI, Selisih & Target Perhari
+      <!-- Title Bar Mobile -->
+      <div class="md:hidden mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between gap-2">
+        <h1 class="text-sm font-extrabold text-white tracking-tight">ANALISA KPI TOKO</h1>
+        <span class="px-2 py-0.5 text-[10px] font-semibold bg-sky-500/15 text-sky-400 rounded-full border border-sky-500/25">Mode Bersih &bull; HP & Desktop</span>
+      </div>
+    </header>
+
+    <!-- Navigasi Tab Khusus HP/Tablet -->
+    <nav class="lg:hidden sticky top-2 z-30">
+      <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-slate-900/95 border border-slate-700/70 backdrop-blur-md shadow-xl">
+        <button id="tabBtnInput" onclick="switchMobileTab('input')" class="py-2.5 text-xs font-bold rounded-xl transition bg-sky-500/20 text-sky-300 border border-sky-500/30">
+          Input KPI
+        </button>
+        <button id="tabBtnSummary" onclick="switchMobileTab('summary')" class="py-2.5 text-xs font-semibold rounded-xl transition text-slate-400 hover:text-slate-200 flex items-center justify-center gap-1.5">
+          <span>Analisa</span>
+          <span id="analisaDot" class="hidden w-2 h-2 rounded-full bg-amber-400"></span>
+        </button>
+        <button id="tabBtnWA" onclick="switchMobileTab('wa')" class="py-2.5 text-xs font-semibold rounded-xl transition text-slate-400 hover:text-slate-200">
+          Laporan WA
+        </button>
+      </div>
+    </nav>
+
+    <!-- Panel 1: Input KPI (Selalu tampil di Desktop, tab "Input KPI" di HP) -->
+    <div id="panelInput" class="space-y-4 lg:space-y-5">
+
+      <!-- Pengaturan Periode & Toko -->
+      <section class="card-dark rounded-2xl p-4 lg:p-5">
+        <!-- Ringkasan Toggle Mobile -->
+        <button type="button" onclick="toggleMobileSettings()" class="lg:hidden w-full flex items-center justify-between gap-2 text-left">
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+              <span>⚙️</span> Periode & Toko
+            </div>
+            <div class="text-xs text-slate-300 mt-0.5 truncate">
+              <span id="summaryToko" class="font-semibold text-white">TCPD</span>
+              <span class="text-slate-500 mx-1">&bull;</span>
+              <span id="summaryTgl">-</span>
+              <span class="text-slate-500 mx-1">&bull;</span>
+              <span class="text-emerald-400 font-semibold">Sisa <span id="summarySisa">0</span> hr</span>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-800 text-slate-300 rounded-lg border border-slate-700 shrink-0 flex items-center gap-1">
+            <span id="settingsToggleTxt">Atur</span>
+            <svg id="settingsChevron" class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+          </span>
+        </button>
+
+        <h2 class="hidden lg:flex text-xs font-bold uppercase tracking-wider text-sky-400 mb-3.5 items-center gap-2">
+          <span>⚙️</span> Pengaturan Tanggal Update, Hari Kerja & Identitas Toko
         </h2>
-        <div class="text-xs text-slate-400">
-          *Urutan kolom sesuai format Excel: <strong class="text-amber-300">Target SPD &rarr; Aktual &rarr; Target 1 Bln &rarr; Akm Aktual &rarr; Selisih &rarr; Target Perhari</strong>
-        </div>
-      </div>
 
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse min-w-[1320px]">
-          <thead>
-            <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400 bg-slate-900/50">
-              <th class="py-3 px-3">Kriteria KPI</th>
-              <th class="py-3 px-2 text-center w-20">% Bobot</th>
-              <th class="py-3 px-2 text-right w-32 bg-amber-500/10 text-amber-300" id="thInputTarget">Target SPD</th>
-              <th class="py-3 px-2 text-right w-32 bg-amber-500/10 text-amber-300" id="thInputActual">Aktual</th>
-              <th class="py-3 px-2 text-right w-32 bg-amber-500/10 text-amber-300">Target 1 Bulan</th>
-              <th class="py-3 px-2 text-right w-32 bg-amber-500/10 text-amber-300">Akm Aktual</th>
-              <th class="py-3 px-2 text-right w-32 bg-amber-500/10 text-amber-300">Selisih</th>
-              <th class="py-3 px-2 text-right w-40 bg-amber-500/10 text-emerald-300">Target Perhari</th>
-              <th class="py-3 px-2 text-right w-32 text-indigo-300">Target PAR (S/D)</th>
-              <th class="py-3 px-2 text-center w-20">Ach (%)</th>
-              <th class="py-3 px-2 text-center w-24">Status</th>
-              <th class="py-3 px-3 text-center w-20">Poin</th>
-            </tr>
-          </thead>
-          <tbody id="kpiTableBody" class="divide-y divide-slate-800/70 text-sm">
-            <!-- Rows injected via JS -->
-          </tbody>
-          <tfoot>
-            <tr class="bg-slate-900/90 font-bold border-t-2 border-slate-700">
-              <td class="py-3 px-3 text-white">TOTAL SKOR SEMENTARA</td>
-              <td class="py-3 px-2 text-center text-sky-400" id="totalKontribusi">100,00</td>
-              <td colspan="4" class="py-3 px-2 text-right text-slate-400 text-xs font-normal" id="onParCountDisplay">ON PAR: 0 / 1 kriteria aktif</td>
-              <td colspan="4" class="py-3 px-2 text-right text-slate-400 text-xs font-normal">Total Poin KPI Ach Terkumpul:</td>
-              <td colspan="2" class="py-3 px-3 text-center">
-                <div class="text-lg text-emerald-400" id="totalPoinDisplay">0,00</div>
-                <div class="text-[10px] text-amber-400 font-normal" id="poinTertahanDisplay">Tertahan: 0,00 poin</div>
-              </td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
-    </div>
-
-    <!-- Hasil Generate Analisa & Format WA -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <!-- Ringkasan Analisa Visual -->
-      <div class="card-dark rounded-2xl p-5 flex flex-col justify-between">
-        <div>
-          <h2 class="text-sm font-bold uppercase tracking-wider text-emerald-400 mb-4 flex items-center gap-2">
-            <span>🎯</span> Ringkasan Prioritas & Beban Target Perhari
-          </h2>
-          <div id="visualSummary" class="space-y-3 text-sm text-slate-300">
-            <!-- Injected via JS -->
+        <!-- Form Pengaturan (Collapsed by default di HP agar bersih, selalu terbuka di Desktop) -->
+        <div id="settingsBody" class="hidden lg:block mt-4 pt-3 border-t border-slate-800/80 lg:mt-0 lg:pt-0 lg:border-t-0">
+          <div class="grid grid-cols-2 lg:grid-cols-7 gap-3 lg:gap-4">
+            <div class="col-span-2 lg:col-span-2">
+              <label class="block text-[11px] font-medium text-slate-400 mb-1">Kode & Nama Toko</label>
+              <input type="text" id="namaToko" value="TCPD RUKO PROMINENT NO 17-18" oninput="calculateAll()" class="input-dark w-full px-3 py-2.5 lg:py-2 rounded-xl text-base lg:text-sm font-semibold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-400 mb-1">Tgl Update</label>
+              <input type="date" id="tglUpdate" onchange="onDateChange()" class="input-dark w-full px-2.5 py-2.5 lg:py-2 rounded-xl text-sm font-semibold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-400 mb-1">Mode Input</label>
+              <select id="modeInput" onchange="onModeChange()" class="input-dark w-full px-2.5 py-2.5 lg:py-2 rounded-xl text-sm lg:text-xs font-semibold">
+                <option value="spd" selected>Target SPD & Aktual</option>
+                <option value="full">Target 1 Bln & Akm</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-400 mb-1">Hari Berjalan</label>
+              <input type="number" id="hariBerjalan" inputmode="numeric" min="1" max="31" oninput="calculateAll()" class="input-dark w-full px-3 py-2.5 lg:py-2 rounded-xl text-base lg:text-sm font-semibold text-center" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-400 mb-1">Hari Kerja</label>
+              <input type="number" id="hariKerja" inputmode="numeric" min="1" max="31" oninput="calculateAll()" class="input-dark w-full px-3 py-2.5 lg:py-2 rounded-xl text-base lg:text-sm font-semibold text-center" />
+            </div>
+            <div class="col-span-2 lg:col-span-1">
+              <label class="block text-[11px] font-medium text-slate-400 mb-1">Poin KPI Proses</label>
+              <input type="text" id="kpiProses" placeholder="Opsional" oninput="calculateAll()" class="input-dark w-full px-3 py-2.5 lg:py-2 rounded-xl text-base lg:text-sm font-semibold" />
+            </div>
           </div>
         </div>
-        <div class="mt-5 pt-4 border-t border-slate-800 text-xs text-slate-400 space-y-1">
-          <div>• <strong>Target 1 Bulan</strong> = <code>Target SPD × Hari Kerja</code> &nbsp;|&nbsp; <strong>Akm Aktual</strong> = <code>Aktual × Hari Berjalan</code></div>
-          <div>• <strong>Selisih</strong> = <code>Akm Aktual − Target 1 Bulan</code> &nbsp;|&nbsp; <strong>Target Perhari</strong> = <code>Selisih ÷ Sisa Hari</code></div>
-          <div>• <strong>Target PAR (S/D)</strong> = <code>Target SPD × Hari Berjalan</code> &nbsp;|&nbsp; <strong>GOOD (95%–99,99%)</strong> proporsional: <code>((Ach − 95) ÷ 5) × Bobot</code></div>
-          <div>• <strong>BEST (100%–149,99%) & EXCELLENT (≥150%):</strong> Poin penuh 100% sesuai bobot</div>
+
+        <!-- Strip Info Ringkas -->
+        <div class="mt-3.5 pt-3.5 border-t border-slate-800/70 grid grid-cols-2 lg:grid-cols-4 gap-2.5 lg:gap-3 text-xs">
+          <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl px-3 py-2.5 flex justify-between items-center">
+            <span class="text-slate-400">Berjalan / Kerja</span>
+            <span class="font-bold text-sky-400"><span id="hariBerjalanDisplay">-</span> / <span id="hariKerjaDisplay">-</span> hr</span>
+          </div>
+          <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl px-3 py-2.5 flex justify-between items-center">
+            <span class="text-slate-400">Sisa Hari</span>
+            <span class="font-extrabold text-emerald-400 text-sm"><span id="sisaHariDisplay">-</span> hr</span>
+          </div>
+          <div class="bg-indigo-950/35 border border-indigo-500/25 rounded-xl px-3 py-2 flex justify-between items-center">
+            <div>
+              <div class="text-indigo-300 font-semibold text-[11px]">% PAR Ideal</div>
+              <div class="text-[10px] text-slate-400" id="parBesokPctDisplay">Besok: -</div>
+            </div>
+            <span class="font-extrabold text-indigo-300 text-sm lg:text-base" id="parPctDisplay">-</span>
+          </div>
+          <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl px-3 py-2 flex flex-col justify-center">
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400 text-[11px]">Poin KPI Ach</span>
+              <span class="font-extrabold text-emerald-400 text-sm" id="topTotalPoin">0,00</span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-0.5 flex justify-between">
+              <span id="topOnPar">ON PAR: 0/0</span>
+              <span id="topTertahan" class="text-amber-400/90">Sisa: 0,00</span>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <!-- Input & Perhitungan KPI -->
+      <section class="card-dark rounded-2xl p-4 lg:p-5 overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-3.5">
+          <h2 class="text-xs lg:text-sm font-bold uppercase tracking-wider text-sky-400 flex items-center gap-2">
+            <span>📊</span> Input Target & Aktual KPI
+          </h2>
+          <span class="text-[11px] text-slate-400">Ketik angka tanpa titik ribuan &bull; otomatis tersimpan</span>
+        </div>
+
+        <!-- Mobile & Tablet Card View (< lg) -->
+        <div id="kpiMobileList" class="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+
+        <!-- Desktop Table View (>= lg) -->
+        <div id="kpiDesktopWrap" class="hidden lg:block overflow-x-auto rounded-xl border border-slate-800/70">
+          <table class="w-full text-left border-collapse min-w-[1180px]">
+            <thead>
+              <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400 bg-slate-900/80">
+                <th class="py-3 px-3">Kriteria KPI</th>
+                <th class="py-3 px-2 text-center w-20">% Bobot</th>
+                <th class="py-3 px-2 text-right w-32 bg-amber-500/10 text-amber-300" id="thInputTarget">Target SPD</th>
+                <th class="py-3 px-2 text-right w-32 bg-amber-500/10 text-amber-300" id="thInputActual">Aktual</th>
+                <th class="py-3 px-2 text-right w-32 bg-amber-500/5 text-amber-200/90">Target 1 Bln</th>
+                <th class="py-3 px-2 text-right w-32 bg-amber-500/5 text-amber-200/90">Akm Aktual</th>
+                <th class="py-3 px-2 text-right w-32 bg-amber-500/5 text-amber-200/90">Selisih</th>
+                <th class="py-3 px-2 text-right w-40 bg-emerald-500/5 text-emerald-300">Target Perhari</th>
+                <th class="py-3 px-2 text-right w-32 text-indigo-300">Target PAR (S/D)</th>
+                <th class="py-3 px-2 text-center w-20">Ach (%)</th>
+                <th class="py-3 px-2 text-center w-24">Status</th>
+                <th class="py-3 px-3 text-center w-20">Poin</th>
+              </tr>
+            </thead>
+            <tbody id="kpiTableBody" class="divide-y divide-slate-800/60 text-sm"></tbody>
+            <tfoot>
+              <tr class="bg-slate-900/90 font-bold border-t-2 border-slate-700/80">
+                <td class="py-3 px-3 text-white text-xs">TOTAL SKOR SEMENTARA</td>
+                <td class="py-3 px-2 text-center text-sky-400 text-xs" id="totalKontribusi">100,00</td>
+                <td colspan="4" class="py-3 px-2 text-right text-xs font-semibold text-slate-400" id="onParCountDisplay">ON PAR: 0 / 0 aktif</td>
+                <td colspan="4" class="py-3 px-2 text-right text-slate-400 text-xs font-normal">Total Poin KPI Ach:</td>
+                <td colspan="2" class="py-3 px-3 text-center">
+                  <div class="text-lg text-emerald-400 leading-tight" id="totalPoinDisplay">0,00</div>
+                  <div class="text-[10px] text-amber-400 font-normal" id="poinTertahanDisplay">Tertahan: 0,00 poin</div>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Panel 2 & 3: Analisa & Laporan WhatsApp (Berdampingan di Desktop, Terpisah Tab di HP) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5">
+
+      <!-- Ringkasan Analisa Visual -->
+      <section id="panelSummary" class="hidden lg:flex card-dark rounded-2xl p-4 lg:p-5 flex-col justify-between">
+        <div>
+          <h2 class="text-xs lg:text-sm font-bold uppercase tracking-wider text-emerald-400 mb-3.5 flex items-center gap-2">
+            <span>🎯</span> Ringkasan Prioritas & Target Perhari
+          </h2>
+          <div id="visualSummary" class="space-y-3 text-sm text-slate-300"></div>
+        </div>
+        <div class="mt-4 pt-3.5 border-t border-slate-800/80 text-[11px] text-slate-400 space-y-1 leading-relaxed">
+          <div>&bull; <strong class="text-slate-300">Target 1 Bln</strong> = <code>Target SPD × Hari Kerja</code> &nbsp;|&nbsp; <strong class="text-slate-300">Akm Aktual</strong> = <code>Aktual × Hari Berjalan</code></div>
+          <div>&bull; <strong class="text-slate-300">Selisih</strong> = <code>Akm Aktual − Target 1 Bln</code> &nbsp;|&nbsp; <strong class="text-slate-300">Target Perhari</strong> = <code>Selisih ÷ Sisa Hari</code></div>
+          <div>&bull; <strong class="text-slate-300">Target PAR</strong> = <code>Target SPD × Hari Berjalan</code> &nbsp;|&nbsp; <strong class="text-sky-400">GOOD (95–99,99%)</strong> = <code>((Ach − 95) ÷ 5) × Bobot</code></div>
+          <div>&bull; <strong class="text-amber-300">BEST (100–149,99%)</strong> &amp; <strong class="text-emerald-400">EXCELLENT (≥150%)</strong>: Poin penuh 100% sesuai bobot</div>
+        </div>
+      </section>
 
       <!-- Format Laporan WhatsApp Siap Copy -->
-      <div class="card-dark rounded-2xl p-5 flex flex-col">
-        <div class="flex justify-between items-center mb-3">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-amber-400 flex items-center gap-2">
-            <span>📱</span> Format Laporan Grup Chief (WhatsApp)
+      <section id="panelWA" class="hidden lg:flex card-dark rounded-2xl p-4 lg:p-5 flex-col">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h2 class="text-xs lg:text-sm font-bold uppercase tracking-wider text-amber-400 flex items-center gap-2">
+            <span>📱</span> Format Laporan Grup Chief (WA)
           </h2>
-          <button onclick="copyReport()" id="btnCopy" class="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg shadow transition flex items-center gap-1.5">
+          <button onclick="copyReport()" id="btnCopy" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white text-xs font-bold rounded-xl shadow transition flex items-center gap-1.5 shrink-0">
             <span>📋</span> Salin Laporan
           </button>
         </div>
-        <textarea id="waReportOutput" rows="22" class="input-dark w-full p-3.5 rounded-xl text-xs font-mono leading-relaxed text-slate-200 resize-y" readonly></textarea>
-      </div>
+        <textarea id="waReportOutput" rows="18" class="input-dark w-full flex-1 p-3.5 rounded-xl text-[13px] lg:text-xs font-mono leading-relaxed text-slate-200 resize-y" readonly></textarea>
+      </section>
     </div>
 
-    <!-- Footer -->
-    <div class="text-center text-xs text-slate-500 pb-4">
-      KPI Toko Analyzer & Generator &bull; Built by Baba Nasrul
+    <!-- Footer Brand Baba Nasrul Developer -->
+    <footer class="pt-2 pb-4 flex flex-col sm:flex-row items-center justify-center gap-2 text-[11px] text-slate-500">
+      <div class="flex items-center gap-1.5">
+        <svg class="w-4 h-4 opacity-80" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="#071120" stroke="#38bdf8" stroke-width="4" />
+          <text x="32" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="22" fill="#10b981">BN</text>
+        </svg>
+        <span class="font-semibold text-slate-400">copyright@2026 by baba nasrul</span>
+      </div>
+      <span class="hidden sm:inline text-slate-700">&bull;</span>
+      <span>KPI Toko Analyzer &bull; Baba Nasrul Developer</span>
+    </footer>
+  </div>
+
+  <!-- Sticky Bottom Bar Khusus HP/Tablet -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-slate-950/92 backdrop-blur-md border-t border-slate-800 px-3 pt-2.5 pb-safe shadow-[0_-8px_24px_rgba(0,0,0,0.55)]">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Total Poin KPI Ach</div>
+        <div class="flex items-baseline gap-2">
+          <span id="mbTotalPoin" class="text-lg font-extrabold text-emerald-400 leading-none">0,00</span>
+          <span id="mbOnPar" class="text-[11px] font-semibold text-slate-400 truncate">ON PAR: 0/0</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="switchMobileTab('wa')" class="px-3 py-2.5 text-xs font-bold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 rounded-xl active:scale-95 transition">
+          Lihat WA
+        </button>
+        <button onclick="copyReport()" class="px-3.5 py-2.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl shadow active:scale-95 transition">
+          Salin WA
+        </button>
+      </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'kpi_analyzer_v3_spd';
+    const STORAGE_KEY = 'kpi_analyzer_v4_clean';
 
     const strategies = {
       'DRY OFFLINE': 'Genjot cross-selling item promo Paling Murah, tebus murah, dan produk kebutuhan rumah tangga bernilai tinggi saat transaksi di kasir.',
@@ -217,26 +395,51 @@
       'VIRTUAL FEE BASE': 'Wajibkan kasir menawarkan pembayaran tagihan rutin (listrik/token PLN, PDAM, BPJS, cicilan multifinance, dan top-up e-wallet) ke setiap pelanggan.'
     };
 
+    const emptyDefaultItems = [
+      { id: 'A', name: 'DRY OFFLINE', unit: 'Rp', contrib: '82.31', target: '', actual: '' },
+      { id: 'B', name: 'FOOD OFFLINE', unit: 'Rp', contrib: '11.43', target: '', actual: '' },
+      { id: 'C', name: 'DRY ONLINE', unit: 'Rp', contrib: '3.25', target: '', actual: '' },
+      { id: 'D', name: 'FOOD ONLINE', unit: 'Rp', contrib: '1.00', target: '', actual: '' },
+      { id: 'E', name: 'VIRTUAL MARGIN BASE', unit: 'Rp', contrib: '1.00', target: '', actual: '' },
+      { id: 'F', name: 'VIRTUAL FEE BASE', unit: 'Trx', contrib: '1.00', target: '', actual: '' }
+    ];
+
     const presetGambar19 = [
-      { id: 'A', name: 'DRY OFFLINE', unit: 'Rp', contrib: 82.31, target: 8000000, actual: 7000000 },
-      { id: 'B', name: 'FOOD OFFLINE', unit: 'Rp', contrib: 11.43, target: 0, actual: 0 },
-      { id: 'C', name: 'DRY ONLINE', unit: 'Rp', contrib: 3.25, target: 0, actual: 0 },
-      { id: 'D', name: 'FOOD ONLINE', unit: 'Rp', contrib: 1.00, target: 0, actual: 0 },
-      { id: 'E', name: 'VIRTUAL MARGIN BASE', unit: 'Rp', contrib: 1.00, target: 0, actual: 0 },
-      { id: 'F', name: 'VIRTUAL FEE BASE', unit: 'Trx', contrib: 1.00, target: 0, actual: 0 }
+      { id: 'A', name: 'DRY OFFLINE', unit: 'Rp', contrib: '82.31', target: '8000000', actual: '7000000' },
+      { id: 'B', name: 'FOOD OFFLINE', unit: 'Rp', contrib: '11.43', target: '', actual: '' },
+      { id: 'C', name: 'DRY ONLINE', unit: 'Rp', contrib: '3.25', target: '', actual: '' },
+      { id: 'D', name: 'FOOD ONLINE', unit: 'Rp', contrib: '1.00', target: '', actual: '' },
+      { id: 'E', name: 'VIRTUAL MARGIN BASE', unit: 'Rp', contrib: '1.00', target: '', actual: '' },
+      { id: 'F', name: 'VIRTUAL FEE BASE', unit: 'Trx', contrib: '1.00', target: '', actual: '' }
     ];
 
     const presetData09 = [
-      { id: 'A', name: 'DRY OFFLINE', unit: 'Rp', contrib: 82.31, target: 8553140, actual: 7872900 },
-      { id: 'B', name: 'FOOD OFFLINE', unit: 'Rp', contrib: 11.43, target: 1118180, actual: 974719 },
-      { id: 'C', name: 'DRY ONLINE', unit: 'Rp', contrib: 3.25, target: 338039, actual: 313148 },
-      { id: 'D', name: 'FOOD ONLINE', unit: 'Rp', contrib: 1.00, target: 110420, actual: 63423 },
-      { id: 'E', name: 'VIRTUAL MARGIN BASE', unit: 'Rp', contrib: 1.00, target: 101917, actual: 9892 },
-      { id: 'F', name: 'VIRTUAL FEE BASE', unit: 'Trx', contrib: 1.00, target: 44, actual: 42 }
+      { id: 'A', name: 'DRY OFFLINE', unit: 'Rp', contrib: '82.31', target: '950348.89', actual: '874766.67' },
+      { id: 'B', name: 'FOOD OFFLINE', unit: 'Rp', contrib: '11.43', target: '124242.22', actual: '108302.11' },
+      { id: 'C', name: 'DRY ONLINE', unit: 'Rp', contrib: '3.25', target: '37559.89', actual: '34794.22' },
+      { id: 'D', name: 'FOOD ONLINE', unit: 'Rp', contrib: '1.00', target: '12268.89', actual: '7047' },
+      { id: 'E', name: 'VIRTUAL MARGIN BASE', unit: 'Rp', contrib: '1.00', target: '11324.11', actual: '1099.11' },
+      { id: 'F', name: 'VIRTUAL FEE BASE', unit: 'Trx', contrib: '1.00', target: '4.89', actual: '4.67' }
     ];
 
-    let kpiItems = JSON.parse(JSON.stringify(presetGambar19));
+    let kpiItems = JSON.parse(JSON.stringify(emptyDefaultItems));
     let prevMode = 'spd';
+    let currentMobileTab = 'input';
+    let toastTimer = null;
+
+    function getTodayLocalStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseNum(val) {
+      if (val === '' || val === null || val === undefined) return 0;
+      const n = parseFloat(val);
+      return isNaN(n) ? 0 : n;
+    }
 
     function formatNum(num, decimals = 0) {
       return Number(num).toLocaleString('id-ID', {
@@ -246,14 +449,90 @@
     }
 
     function formatExactNum(num) {
-      return Number.isInteger(num)
-        ? formatNum(num, 0)
-        : formatNum(num, 3);
+      return Number.isInteger(num) ? formatNum(num, 0) : formatNum(num, 2);
     }
 
-    function formatVal(val, unit, decimals = 0) {
-      if (unit === 'Rp') return 'Rp ' + formatNum(val, decimals);
-      return (Number.isInteger(val) ? formatNum(val, 0) : formatNum(val, decimals)) + ' Trx';
+    function showToast(msg, icon = '✅') {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').innerText = msg;
+      document.getElementById('toastIcon').innerText = icon;
+      el.classList.remove('opacity-0', '-translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', '-translate-y-2');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2000);
+    }
+
+    function togglePresetMenu(e) {
+      e.stopPropagation();
+      document.getElementById('presetMenu').classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', () => {
+      document.getElementById('presetMenu').classList.add('hidden');
+    });
+
+    function toggleMobileSettings() {
+      const body = document.getElementById('settingsBody');
+      const chev = document.getElementById('settingsChevron');
+      const txt = document.getElementById('settingsToggleTxt');
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !isHidden);
+      chev.classList.toggle('rotate-180', isHidden);
+      txt.innerText = isHidden ? 'Tutup' : 'Atur';
+    }
+
+    function switchMobileTab(tab) {
+      currentMobileTab = tab;
+      const pInput = document.getElementById('panelInput');
+      const pSum = document.getElementById('panelSummary');
+      const pWA = document.getElementById('panelWA');
+
+      const activeCls = ['bg-sky-500/20', 'text-sky-300', 'border', 'border-sky-500/30', 'font-bold'];
+      const idleCls = ['text-slate-400', 'font-semibold'];
+
+      const setBtn = (id, active) => {
+        const b = document.getElementById(id);
+        b.classList.remove(...activeCls, ...idleCls);
+        b.classList.add(...(active ? activeCls : idleCls));
+      };
+
+      // Panel Input
+      pInput.classList.toggle('hidden', tab !== 'input');
+      pInput.classList.add('lg:block');
+
+      // Panel Summary
+      pSum.classList.toggle('hidden', tab !== 'summary');
+      if (tab === 'summary') pSum.classList.add('flex');
+      else pSum.classList.remove('flex');
+      pSum.classList.add('lg:flex');
+
+      // Panel WA
+      pWA.classList.toggle('hidden', tab !== 'wa');
+      if (tab === 'wa') pWA.classList.add('flex');
+      else pWA.classList.remove('flex');
+      pWA.classList.add('lg:flex');
+
+      setBtn('tabBtnInput', tab === 'input');
+      setBtn('tabBtnSummary', tab === 'summary');
+      setBtn('tabBtnWA', tab === 'wa');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function initDefaultDate() {
+      const today = getTodayLocalStr();
+      const parts = today.split('-');
+      const y = parseInt(parts[0]);
+      const m = parseInt(parts[1]);
+      const d = parseInt(parts[2]);
+      const daysInMonth = new Date(y, m, 0).getDate();
+
+      document.getElementById('tglUpdate').value = today;
+      document.getElementById('hariBerjalan').value = d;
+      document.getElementById('hariKerja').value = daysInMonth;
     }
 
     function saveState() {
@@ -272,6 +551,7 @@
     }
 
     function loadState() {
+      initDefaultDate();
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
@@ -293,11 +573,11 @@
       const dateStr = document.getElementById('tglUpdate').value;
       if (dateStr) {
         const parts = dateStr.split('-');
-        const year = parseInt(parts[0]);
-        const month = parseInt(parts[1]);
-        const day = parseInt(parts[2]);
-        const daysInMonth = new Date(year, month, 0).getDate();
-        if (!isNaN(day) && day >= 1) document.getElementById('hariBerjalan').value = day;
+        const y = parseInt(parts[0]);
+        const m = parseInt(parts[1]);
+        const d = parseInt(parts[2]);
+        const daysInMonth = new Date(y, m, 0).getDate();
+        if (!isNaN(d) && d >= 1) document.getElementById('hariBerjalan').value = d;
         if (!isNaN(daysInMonth) && daysInMonth >= 1) document.getElementById('hariKerja').value = daysInMonth;
       }
       calculateAll();
@@ -312,103 +592,200 @@
         if (prevMode === 'spd' && newMode === 'full') {
           kpiItems = kpiItems.map(item => ({
             ...item,
-            target: Math.round(item.target * hariKerja),
-            actual: Math.round(item.actual * hariBerjalan)
+            target: item.target !== '' ? String(Math.round(parseNum(item.target) * hariKerja)) : '',
+            actual: item.actual !== '' ? String(Math.round(parseNum(item.actual) * hariBerjalan)) : ''
           }));
         } else if (prevMode === 'full' && newMode === 'spd') {
           kpiItems = kpiItems.map(item => ({
             ...item,
-            target: item.unit === 'Rp' ? Math.round(item.target / hariKerja) : Number((item.target / hariKerja).toFixed(2)),
-            actual: item.unit === 'Rp' ? Math.round(item.actual / hariBerjalan) : Number((item.actual / hariBerjalan).toFixed(2))
+            target: item.target !== ''
+              ? (item.unit === 'Rp' ? String(Math.round(parseNum(item.target) / hariKerja)) : String(Number((parseNum(item.target) / hariKerja).toFixed(2))))
+              : '',
+            actual: item.actual !== ''
+              ? (item.unit === 'Rp' ? String(Math.round(parseNum(item.actual) / hariBerjalan)) : String(Number((parseNum(item.actual) / hariBerjalan).toFixed(2))))
+              : ''
           }));
         }
         prevMode = newMode;
-        renderTable();
+        renderAllViews();
       }
       calculateAll();
     }
 
-    function renderTable() {
+    function renderMobileCards() {
+      const container = document.getElementById('kpiMobileList');
+      container.innerHTML = '';
+
+      kpiItems.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl bg-slate-950/70 border border-slate-800/90 p-3.5 space-y-3';
+        card.innerHTML = `
+          <!-- Header Card -->
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-bold text-white text-sm leading-tight truncate">
+                <span class="text-sky-400 mr-1">${item.id}.</span>${item.name}
+              </div>
+              <div class="flex items-center gap-1.5 mt-1.5">
+                <span class="text-[11px] text-slate-400">Bobot:</span>
+                <input id="m_in_contrib_${index}" type="number" step="0.01" inputmode="decimal" value="${item.contrib}"
+                  oninput="updateItem(${index}, 'contrib', this.value, 'mobile')"
+                  class="input-dark w-16 px-2 py-0.5 rounded-lg text-center text-xs font-bold text-sky-300" />
+                <span class="text-[11px] text-slate-400">%</span>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div id="m_status_${index}"></div>
+              <div class="text-[11px] font-bold text-emerald-400 mt-1" id="m_poin_${index}">-</div>
+            </div>
+          </div>
+
+          <!-- Input Row (Nyaman di Jempol) -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-amber-300/90 mb-1 m-lbl-target">Target SPD</label>
+              <input id="m_in_target_${index}" type="number" step="any" inputmode="decimal" value="${item.target}" placeholder="0"
+                oninput="updateItem(${index}, 'target', this.value, 'mobile')"
+                class="input-dark w-full px-3 py-2.5 rounded-xl text-base font-bold text-right" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-sky-300/90 mb-1 m-lbl-actual">Aktual</label>
+              <input id="m_in_actual_${index}" type="number" step="any" inputmode="decimal" value="${item.actual}" placeholder="0"
+                oninput="updateItem(${index}, 'actual', this.value, 'mobile')"
+                class="input-dark w-full px-3 py-2.5 rounded-xl text-base font-bold text-right text-sky-300" />
+            </div>
+          </div>
+
+          <!-- Metrik Otomatis -->
+          <div class="grid grid-cols-2 gap-2 text-[11px] pt-1">
+            <div class="bg-slate-900/80 border border-slate-800/80 rounded-xl px-2.5 py-2">
+              <div class="text-slate-400 text-[10px]">Target 1 Bln</div>
+              <div id="m_target1Bln_${index}" class="font-semibold text-slate-200 mt-0.5">-</div>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800/80 rounded-xl px-2.5 py-2">
+              <div class="text-slate-400 text-[10px]">Akm Aktual</div>
+              <div id="m_akmAktual_${index}" class="font-semibold text-sky-300 mt-0.5">-</div>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800/80 rounded-xl px-2.5 py-2">
+              <div class="text-slate-400 text-[10px]">Selisih (vs 1 Bln)</div>
+              <div id="m_selisih_${index}" class="font-bold text-slate-400 mt-0.5">-</div>
+            </div>
+            <div class="bg-slate-900/80 border border-slate-800/80 rounded-xl px-2.5 py-2">
+              <div class="text-slate-400 text-[10px]">Target PAR (S/D)</div>
+              <div id="m_targetPAR_${index}" class="font-semibold text-indigo-300 mt-0.5">-</div>
+            </div>
+            <div class="col-span-2 bg-emerald-950/20 border border-emerald-500/20 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] text-emerald-300/80 font-semibold">Target Perhari (Sisa)</div>
+                <div id="m_targetPerhari_${index}" class="mt-0.5 text-xs font-bold text-slate-400">-</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-[10px] text-slate-400">Ach (vs PAR)</div>
+                <div id="m_ach_${index}" class="text-xs font-bold text-slate-400 mt-0.5">-</div>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderDesktopTable() {
       const tbody = document.getElementById('kpiTableBody');
       tbody.innerHTML = '';
 
       kpiItems.forEach((item, index) => {
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-800/40 transition';
+        tr.className = 'hover:bg-slate-800/35 transition';
         tr.innerHTML = `
-          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">
+          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap text-xs">
             <span class="text-sky-400 mr-1">${item.id}.</span> ${item.name}
           </td>
           <td class="py-2 px-2">
-            <input type="number" step="0.01" value="${item.contrib}"
-              oninput="updateItem(${index}, 'contrib', this.value)"
-              class="input-dark w-full px-2 py-1.5 rounded text-center text-xs font-semibold" />
+            <input id="d_in_contrib_${index}" type="number" step="0.01" inputmode="decimal" value="${item.contrib}"
+              oninput="updateItem(${index}, 'contrib', this.value, 'desktop')"
+              class="input-dark w-full px-2 py-1.5 rounded-lg text-center text-xs font-semibold" />
           </td>
           <td class="py-2 px-2">
-            <input type="number" step="any" value="${item.target}"
-              oninput="updateItem(${index}, 'target', this.value)"
-              class="input-dark w-full px-2 py-1.5 rounded text-right text-xs font-semibold" />
+            <input id="d_in_target_${index}" type="number" step="any" inputmode="decimal" value="${item.target}" placeholder="0"
+              oninput="updateItem(${index}, 'target', this.value, 'desktop')"
+              class="input-dark w-full px-2.5 py-1.5 rounded-lg text-right text-xs font-semibold" />
           </td>
           <td class="py-2 px-2">
-            <input type="number" step="any" value="${item.actual}"
-              oninput="updateItem(${index}, 'actual', this.value)"
-              class="input-dark w-full px-2 py-1.5 rounded text-right text-xs font-semibold text-sky-300" />
+            <input id="d_in_actual_${index}" type="number" step="any" inputmode="decimal" value="${item.actual}" placeholder="0"
+              oninput="updateItem(${index}, 'actual', this.value, 'desktop')"
+              class="input-dark w-full px-2.5 py-1.5 rounded-lg text-right text-xs font-semibold text-sky-300" />
           </td>
-          <td class="py-2.5 px-2 text-right text-xs font-semibold text-slate-200 whitespace-nowrap" id="target1Bln_${index}">-</td>
-          <td class="py-2.5 px-2 text-right text-xs font-semibold text-sky-300 whitespace-nowrap" id="akmAktual_${index}">-</td>
-          <td class="py-2.5 px-2 text-right text-xs font-bold whitespace-nowrap" id="selisih_${index}">-</td>
-          <td class="py-2.5 px-2 text-right whitespace-nowrap" id="targetPerhari_${index}">-</td>
-          <td class="py-2.5 px-2 text-right whitespace-nowrap" id="targetPAR_${index}">-</td>
-          <td class="py-2.5 px-2 text-center whitespace-nowrap" id="ach_${index}">-</td>
-          <td class="py-2.5 px-2 text-center" id="status_${index}">-</td>
-          <td class="py-2.5 px-3 text-center font-bold text-emerald-400 text-xs" id="poin_${index}">-</td>
+          <td class="py-2.5 px-2 text-right text-xs font-semibold text-slate-200 whitespace-nowrap" id="d_target1Bln_${index}">-</td>
+          <td class="py-2.5 px-2 text-right text-xs font-semibold text-sky-300 whitespace-nowrap" id="d_akmAktual_${index}">-</td>
+          <td class="py-2.5 px-2 text-right text-xs font-bold whitespace-nowrap" id="d_selisih_${index}">-</td>
+          <td class="py-2.5 px-2 text-right whitespace-nowrap" id="d_targetPerhari_${index}">-</td>
+          <td class="py-2.5 px-2 text-right whitespace-nowrap" id="d_targetPAR_${index}">-</td>
+          <td class="py-2.5 px-2 text-center whitespace-nowrap" id="d_ach_${index}">-</td>
+          <td class="py-2.5 px-2 text-center" id="d_status_${index}">-</td>
+          <td class="py-2.5 px-3 text-center font-bold text-emerald-400 text-xs" id="d_poin_${index}">-</td>
         `;
         tbody.appendChild(tr);
       });
     }
 
-    function updateItem(index, field, val) {
-      kpiItems[index][field] = parseFloat(val) || 0;
+    function renderAllViews() {
+      renderMobileCards();
+      renderDesktopTable();
+    }
+
+    function updateItem(index, field, rawVal, source) {
+      kpiItems[index][field] = rawVal;
+      const otherPrefix = source === 'mobile' ? 'd_in_' : 'm_in_';
+      const otherEl = document.getElementById(`${otherPrefix}${field}_${index}`);
+      if (otherEl && otherEl.value !== rawVal) {
+        otherEl.value = rawVal;
+      }
       calculateAll();
     }
 
     function calculateAll() {
-      const dateStr = document.getElementById('tglUpdate').value;
+      const dateStr = document.getElementById('tglUpdate').value || getTodayLocalStr();
       const modeInput = document.getElementById('modeInput').value;
+      const namaToko = (document.getElementById('namaToko').value || 'TOKO').trim();
 
-      document.getElementById('thInputTarget').innerText = modeInput === 'spd' ? 'Target SPD' : 'Target 1 Bulan';
-      document.getElementById('thInputActual').innerText = modeInput === 'spd' ? 'Aktual' : 'Akm Aktual';
+      const lblTarget = modeInput === 'spd' ? 'Target SPD' : 'Target 1 Bln';
+      const lblActual = modeInput === 'spd' ? 'Aktual' : 'Akm Aktual';
 
-      let formattedDate = '19/12/2026';
-      let namaBulan = 'DESEMBER';
+      document.getElementById('thInputTarget').innerText = lblTarget;
+      document.getElementById('thInputActual').innerText = lblActual;
+      document.querySelectorAll('.m-lbl-target').forEach(el => el.innerText = lblTarget);
+      document.querySelectorAll('.m-lbl-actual').forEach(el => el.innerText = lblActual);
 
-      if (dateStr) {
-        const parts = dateStr.split('-');
-        const year = parseInt(parts[0]);
-        const month = parseInt(parts[1]);
-        const day = parseInt(parts[2]);
-        formattedDate = `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}`;
-        const bulanList = ['JANUARI','FEBRUARI','MARET','APRIL','MEI','JUNI','JULI','AGUSTUS','SEPTEMBER','OKTOBER','NOVEMBER','DESEMBER'];
-        namaBulan = bulanList[month - 1];
-      }
+      const parts = dateStr.split('-');
+      const year = parseInt(parts[0]) || 2026;
+      const month = parseInt(parts[1]) || 12;
+      const day = parseInt(parts[2]) || 1;
+      const formattedDate = `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}`;
+      const bulanList = ['JANUARI','FEBRUARI','MARET','APRIL','MEI','JUNI','JULI','AGUSTUS','SEPTEMBER','OKTOBER','NOVEMBER','DESEMBER'];
+      const namaBulan = bulanList[month - 1] || 'DESEMBER';
 
       let hariKerja = parseInt(document.getElementById('hariKerja').value);
-      if (isNaN(hariKerja) || hariKerja < 1) hariKerja = 31;
+      if (isNaN(hariKerja) || hariKerja < 1) hariKerja = new Date(year, month, 0).getDate();
 
       let hariBerjalan = parseInt(document.getElementById('hariBerjalan').value);
-      if (isNaN(hariBerjalan) || hariBerjalan < 1) hariBerjalan = 1;
+      if (isNaN(hariBerjalan) || hariBerjalan < 1) hariBerjalan = day;
       if (hariBerjalan > hariKerja) hariBerjalan = hariKerja;
 
       const sisaHari = Math.max(0, hariKerja - hariBerjalan);
       const parPct = hariKerja > 0 ? (hariBerjalan / hariKerja) * 100 : 0;
       const parPctBesok = hariKerja > 0 ? Math.min(100, ((hariBerjalan + 1) / hariKerja) * 100) : 100;
 
+      // Update summary strip & mobile settings preview
+      document.getElementById('summaryToko').innerText = namaToko.split(' ')[0] || 'TOKO';
+      document.getElementById('summaryTgl').innerText = formattedDate;
+      document.getElementById('summarySisa').innerText = sisaHari;
       document.getElementById('hariBerjalanDisplay').innerText = hariBerjalan;
       document.getElementById('hariKerjaDisplay').innerText = hariKerja;
       document.getElementById('sisaHariDisplay').innerText = sisaHari;
       document.getElementById('parPctDisplay').innerText = formatNum(parPct, 2) + '%';
       document.getElementById('parBesokPctDisplay').innerText =
-        sisaHari > 0 ? `Besok: ${formatNum(parPctBesok, 2)}%` : 'Akhir periode (100%)';
+        sisaHari > 0 ? `Besok: ${formatNum(parPctBesok, 2)}%` : 'Akhir bulan';
 
       let totalContrib = 0;
       let totalPoin = 0;
@@ -417,26 +794,25 @@
       let onParCount = 0;
 
       const evaluatedItems = kpiItems.map((item, idx) => {
-        totalContrib += item.contrib;
+        const contrib = parseNum(item.contrib);
+        const inputTarget = parseNum(item.target);
+        const inputActual = parseNum(item.actual);
 
-        // Perhitungan inti sesuai gambar contoh Excel:
-        // Target 1 Bulan = Target SPD × Hari Kerja
-        // Akm Aktual     = Aktual × Hari Berjalan
-        // Selisih        = Akm Aktual − Target 1 Bulan
-        // Target Perhari = Selisih ÷ Sisa Hari
+        totalContrib += contrib;
+
         let targetSpd = 0;
         let aktualSpd = 0;
         let target1Bln = 0;
         let akmAktual = 0;
 
         if (modeInput === 'spd') {
-          targetSpd = item.target;
-          aktualSpd = item.actual;
+          targetSpd = inputTarget;
+          aktualSpd = inputActual;
           target1Bln = targetSpd * hariKerja;
           akmAktual = aktualSpd * hariBerjalan;
         } else {
-          target1Bln = item.target;
-          akmAktual = item.actual;
+          target1Bln = inputTarget;
+          akmAktual = inputActual;
           targetSpd = hariKerja > 0 ? target1Bln / hariKerja : 0;
           aktualSpd = hariBerjalan > 0 ? akmAktual / hariBerjalan : 0;
         }
@@ -448,39 +824,38 @@
         const targetPAR = targetSpd * hariBerjalan;
         const targetPARBesok = hariBerjalan < hariKerja ? targetSpd * (hariBerjalan + 1) : target1Bln;
 
-        // Target 95% (GOOD) & 150% (EXCELLENT) untuk referensi
         const selisih95 = akmAktual - (target1Bln * 0.95);
         const wajibHarian95 = (sisaHari > 0 && selisih95 < 0) ? Math.ceil(Math.abs(selisih95 / sisaHari)) : 0;
         const selisih150 = akmAktual - (target1Bln * 1.50);
         const wajibHarian150 = (sisaHari > 0 && selisih150 < 0) ? Math.ceil(Math.abs(selisih150 / sisaHari)) : 0;
 
         const hasTarget = target1Bln > 0;
-        const ach = hasTarget ? (akmAktual / targetPAR) * 100 : 0;
+        const ach = hasTarget && targetPAR > 0 ? (akmAktual / targetPAR) * 100 : 0;
         const achBln = hasTarget ? (akmAktual / target1Bln) * 100 : 0;
         const isOnPar = hasTarget && akmAktual >= targetPAR;
 
         let status = 'KOSONG';
-        let badgeHtml = '<span class="px-2 py-0.5 text-[10px] font-semibold bg-slate-800 text-slate-400 rounded">-</span>';
+        let badgeHtml = '<span class="px-2 py-0.5 text-[10px] font-semibold bg-slate-800/80 text-slate-500 rounded">-</span>';
         let poin = 0;
 
         if (hasTarget) {
           activeCount++;
-          activeContrib += item.contrib;
+          activeContrib += contrib;
           if (isOnPar) onParCount++;
 
           if (ach >= 150) {
             status = 'EXCELLENT';
             badgeHtml = '<span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-500/20 text-emerald-400 rounded border border-emerald-500/30">EXCELLENT</span>';
-            poin = item.contrib;
+            poin = contrib;
           } else if (ach >= 100) {
             status = 'BEST';
             badgeHtml = '<span class="px-2 py-0.5 text-[10px] font-bold bg-amber-500/20 text-amber-300 rounded border border-amber-500/30">BEST</span>';
-            poin = item.contrib;
+            poin = contrib;
           } else if (ach >= 95) {
             status = 'GOOD';
             badgeHtml = '<span class="px-2 py-0.5 text-[10px] font-bold bg-sky-500/20 text-sky-300 rounded border border-sky-500/30">GOOD</span>';
             const ratio = (ach - 95) / 5;
-            poin = Number((ratio * item.contrib).toFixed(2));
+            poin = Number((ratio * contrib).toFixed(2));
           } else {
             status = 'BELUM';
             badgeHtml = '<span class="px-2 py-0.5 text-[10px] font-bold bg-rose-500/20 text-rose-400 rounded border border-rose-500/30">BELUM</span>';
@@ -493,60 +868,50 @@
         const fmtBig = (v) => item.unit === 'Rp' ? formatNum(Math.round(v), 0) : formatExactNum(Number(v.toFixed(2)));
         const fmtExact3 = (v) => formatNum(v, 3);
 
-        // Render DOM
-        document.getElementById(`target1Bln_${idx}`).innerText = hasTarget ? fmtBig(target1Bln) : '-';
-        document.getElementById(`akmAktual_${idx}`).innerText = (hasTarget || akmAktual > 0) ? fmtBig(akmAktual) : '-';
+        // Siapkan HTML konten masing-masing metrik
+        const t1BlnTxt = hasTarget ? fmtBig(target1Bln) : '-';
+        const akmTxt = (hasTarget || akmAktual > 0) ? fmtBig(akmAktual) : '-';
 
-        const selisihEl = document.getElementById(`selisih_${idx}`);
-        if (!hasTarget) {
-          selisihEl.innerHTML = '<span class="text-slate-500">-</span>';
-        } else if (selisih < 0) {
-          selisihEl.innerHTML = `<span class="text-rose-400">${fmtBig(selisih)}</span>`;
-        } else {
-          selisihEl.innerHTML = `<span class="text-emerald-400">+${fmtBig(selisih)}</span>`;
+        const selisihHtml = !hasTarget
+          ? '<span class="text-slate-500">-</span>'
+          : selisih < 0
+            ? `<span class="text-rose-400">${fmtBig(selisih)}</span>`
+            : `<span class="text-emerald-400">+${fmtBig(selisih)}</span>`;
+
+        let perhariHtml = '<span class="text-slate-500 text-xs">-</span>';
+        if (hasTarget) {
+          if (sisaHari === 0) {
+            perhariHtml = selisih < 0
+              ? `<div class="text-xs font-bold text-rose-400">Akhir Bln</div><div class="text-[10px] text-slate-400">Kurang ${fmtBig(Math.abs(selisih))}</div>`
+              : `<div class="text-xs font-bold text-emerald-400">Tercapai ✓</div>`;
+          } else if (selisih < 0) {
+            const needLabel = item.unit === 'Rp'
+              ? `Wajib: Rp ${formatNum(wajibHarian, 0)}/hr`
+              : `Wajib: ${formatNum(wajibHarian, 0)} Trx/hr`;
+            perhariHtml = `
+              <div class="font-bold text-rose-400 text-xs">${fmtExact3(targetPerHari)}</div>
+              <div class="text-[10px] text-emerald-400 font-semibold">${needLabel}</div>
+            `;
+          } else {
+            const excNote = wajibHarian150 > 0
+              ? `150%: ${item.unit === 'Rp' ? 'Rp ' : ''}${formatNum(wajibHarian150, 0)}/hr`
+              : 'EXCELLENT ✓';
+            perhariHtml = `
+              <div class="font-bold text-emerald-400 text-xs">Tercapai ✓</div>
+              <div class="text-[10px] text-slate-400">${excNote}</div>
+            `;
+          }
         }
 
-        const perhariEl = document.getElementById(`targetPerhari_${idx}`);
-        if (!hasTarget) {
-          perhariEl.innerHTML = '<span class="text-slate-500 text-xs">-</span>';
-        } else if (sisaHari === 0) {
-          perhariEl.innerHTML = selisih < 0
-            ? `<div class="text-xs font-bold text-rose-400">Akhir Bln</div><div class="text-[10px] text-slate-400">Kurang ${fmtBig(Math.abs(selisih))}</div>`
-            : `<div class="text-xs font-bold text-emerald-400">Tercapai ✓</div>`;
-        } else if (selisih < 0) {
-          const rawSigned = fmtExact3(targetPerHari);
-          const needLabel = item.unit === 'Rp'
-            ? `Wajib: Rp ${formatNum(wajibHarian, 0)}/hr`
-            : `Wajib: ${formatNum(wajibHarian, 0)} Trx/hr`;
-          perhariEl.innerHTML = `
-            <div class="font-bold text-rose-400 text-xs">${rawSigned}</div>
-            <div class="text-[10px] text-emerald-400 font-semibold">${needLabel}</div>
-          `;
-        } else {
-          const excNote = wajibHarian150 > 0
-            ? `150%: ${item.unit === 'Rp' ? 'Rp ' : ''}${formatNum(wajibHarian150, 0)}/hr`
-            : 'EXCELLENT ✓';
-          perhariEl.innerHTML = `
-            <div class="font-bold text-emerald-400 text-xs">Tercapai ✓</div>
-            <div class="text-[10px] text-slate-400">${excNote}</div>
-          `;
-        }
-
-        document.getElementById(`targetPAR_${idx}`).innerHTML = hasTarget
+        const parHtml = hasTarget
           ? `<div class="font-semibold text-indigo-300 text-xs">${fmtBig(targetPAR)}</div>
              <div class="text-[10px] text-slate-400">Besok: ${fmtBig(targetPARBesok)}</div>`
           : '<span class="text-slate-500 text-xs">-</span>';
 
-        const achEl = document.getElementById(`ach_${idx}`);
-        if (!hasTarget) {
-          achEl.innerHTML = '<span class="text-slate-500 text-xs">-</span>';
-        } else {
-          const achColor = ach >= 100 ? 'text-emerald-400' : ach >= 95 ? 'text-sky-400' : 'text-rose-400';
-          achEl.innerHTML = `
-            <div class="font-bold text-xs ${achColor}">${formatNum(ach, 2)}%</div>
-            <div class="text-[10px] text-slate-400">Bln: ${formatNum(achBln, 2)}%</div>
-          `;
-        }
+        const achHtml = !hasTarget
+          ? '<span class="text-slate-500 text-xs">-</span>'
+          : `<div class="font-bold text-xs ${ach >= 100 ? 'text-emerald-400' : ach >= 95 ? 'text-sky-400' : 'text-rose-400'}">${formatNum(ach, 2)}%</div>
+             <div class="text-[10px] text-slate-400">Bln: ${formatNum(achBln, 2)}%</div>`;
 
         const parTag = !hasTarget
           ? ''
@@ -554,19 +919,43 @@
             ? '<div class="text-[9px] font-bold text-emerald-400 mt-0.5">ON PAR ✓</div>'
             : '<div class="text-[9px] font-semibold text-rose-400/90 mt-0.5">&lt; PAR</div>';
 
-        document.getElementById(`status_${idx}`).innerHTML = `<div>${badgeHtml}${parTag}</div>`;
+        const statusFullHtml = `<div>${badgeHtml}${parTag}</div>`;
 
+        let poinDesktopHtml = '-';
+        let poinMobileHtml = hasTarget ? '0,00 poin' : '-';
         if (poin > 0) {
-          const pctPoin = item.contrib > 0 ? Math.round((poin / item.contrib) * 100) : 0;
-          document.getElementById(`poin_${idx}`).innerHTML = status === 'GOOD'
+          const pctPoin = contrib > 0 ? Math.round((poin / contrib) * 100) : 0;
+          poinDesktopHtml = status === 'GOOD'
             ? `<div>${formatNum(poin, 2)}</div><div class="text-[10px] text-sky-400 font-normal">(${pctPoin}%)</div>`
             : formatNum(poin, 2);
-        } else {
-          document.getElementById(`poin_${idx}`).innerText = '-';
+          poinMobileHtml = status === 'GOOD'
+            ? `${formatNum(poin, 2)} poin <span class="text-sky-400 font-normal">(${pctPoin}%)</span>`
+            : `${formatNum(poin, 2)} poin`;
         }
+
+        // Update Desktop Table Cells
+        document.getElementById(`d_target1Bln_${idx}`).innerText = t1BlnTxt;
+        document.getElementById(`d_akmAktual_${idx}`).innerText = akmTxt;
+        document.getElementById(`d_selisih_${idx}`).innerHTML = selisihHtml;
+        document.getElementById(`d_targetPerhari_${idx}`).innerHTML = perhariHtml;
+        document.getElementById(`d_targetPAR_${idx}`).innerHTML = parHtml;
+        document.getElementById(`d_ach_${idx}`).innerHTML = achHtml;
+        document.getElementById(`d_status_${idx}`).innerHTML = statusFullHtml;
+        document.getElementById(`d_poin_${idx}`).innerHTML = poinDesktopHtml;
+
+        // Update Mobile Card Cells
+        document.getElementById(`m_target1Bln_${idx}`).innerText = t1BlnTxt;
+        document.getElementById(`m_akmAktual_${idx}`).innerText = akmTxt;
+        document.getElementById(`m_selisih_${idx}`).innerHTML = selisihHtml;
+        document.getElementById(`m_targetPAR_${idx}`).innerHTML = parHtml;
+        document.getElementById(`m_targetPerhari_${idx}`).innerHTML = perhariHtml;
+        document.getElementById(`m_ach_${idx}`).innerHTML = achHtml;
+        document.getElementById(`m_status_${idx}`).innerHTML = statusFullHtml;
+        document.getElementById(`m_poin_${idx}`).innerHTML = poinMobileHtml;
 
         return {
           ...item,
+          contrib,
           hasTarget,
           targetSpd,
           aktualSpd,
@@ -584,21 +973,44 @@
           isOnPar,
           status,
           poin,
-          unearnedPoin: hasTarget ? Number(Math.max(0, item.contrib - poin).toFixed(2)) : 0
+          unearnedPoin: hasTarget ? Number(Math.max(0, contrib - poin).toFixed(2)) : 0
         };
       });
 
       const poinTertahan = Math.max(0, activeContrib - totalPoin);
+      const onParText = `ON PAR: ${onParCount} / ${activeCount}`;
+      const onParColor = activeCount === 0
+        ? 'text-slate-400'
+        : onParCount === activeCount
+          ? 'text-emerald-400'
+          : onParCount > 0
+            ? 'text-amber-300'
+            : 'text-rose-400';
+
+      // Desktop Footer
       document.getElementById('totalKontribusi').innerText = formatNum(totalContrib, 2);
       document.getElementById('totalPoinDisplay').innerText = formatNum(totalPoin, 2);
-      document.getElementById('poinTertahanDisplay').innerText = `Tertahan (aktif): ${formatNum(poinTertahan, 2)} poin`;
-
+      document.getElementById('poinTertahanDisplay').innerText = `Tertahan: ${formatNum(poinTertahan, 2)} poin`;
       const onParEl = document.getElementById('onParCountDisplay');
-      onParEl.innerText = `ON PAR: ${onParCount} / ${activeCount} kriteria aktif`;
-      onParEl.className = `py-3 px-2 text-right text-xs font-semibold ${activeCount > 0 && onParCount === activeCount ? 'text-emerald-400' : onParCount > 0 ? 'text-amber-300' : 'text-rose-400'}`;
+      onParEl.innerText = `${onParText} aktif`;
+      onParEl.className = `py-3 px-2 text-right text-xs font-semibold ${onParColor}`;
+
+      // Top Summary & Mobile Sticky Bar
+      document.getElementById('topTotalPoin').innerText = formatNum(totalPoin, 2);
+      document.getElementById('topOnPar').innerText = onParText;
+      document.getElementById('topOnPar').className = onParColor;
+      document.getElementById('topTertahan').innerText = `Sisa: ${formatNum(poinTertahan, 2)}`;
+
+      document.getElementById('mbTotalPoin').innerText = formatNum(totalPoin, 2);
+      document.getElementById('mbOnPar').innerText = onParText;
+      document.getElementById('mbOnPar').className = `text-[11px] font-semibold truncate ${onParColor}`;
+
+      // Dot notifikasi di tab Analisa HP jika ada kriteria kurang
+      const hasAlert = evaluatedItems.some(i => i.hasTarget && i.ach < 100);
+      document.getElementById('analisaDot').classList.toggle('hidden', !hasAlert);
 
       generateReports(evaluatedItems, {
-        namaToko: document.getElementById('namaToko').value || 'TOKO',
+        namaToko,
         formattedDate,
         namaBulan,
         hariBerjalan,
@@ -606,7 +1018,7 @@
         sisaHari,
         parPct,
         parPctBesok,
-        kpiProses: document.getElementById('kpiProses').value || '-',
+        kpiProses: (document.getElementById('kpiProses').value || '-').trim() || '-',
         totalPoin,
         activeContrib,
         activeCount,
@@ -625,13 +1037,21 @@
       // 1. Visual Summary Card
       const visualEl = document.getElementById('visualSummary');
       if (activeItems.length === 0) {
-        visualEl.innerHTML = `<div class="p-4 bg-slate-900 border border-slate-700 rounded-xl text-slate-300 text-xs">
-          Masukkan angka Target SPD & Aktual terlebih dahulu untuk melihat analisa dan target perhari.
-        </div>`;
+        visualEl.innerHTML = `
+          <div class="p-5 bg-slate-950/60 border border-dashed border-slate-700/80 rounded-2xl text-center space-y-2">
+            <div class="text-2xl">📝</div>
+            <div class="text-xs font-bold text-slate-200">Siap Menganalisa KPI Toko</div>
+            <p class="text-[11px] text-slate-400 leading-relaxed max-w-sm mx-auto">
+              Masukkan angka <strong>Target</strong> dan <strong>Aktual</strong> pada panel Input KPI untuk melihat prioritas poin, selisih Target 1 Bulan, serta Target Perhari otomatis.
+            </p>
+          </div>
+        `;
       } else if (priorityItems.length === 0) {
-        visualEl.innerHTML = `<div class="p-4 bg-emerald-950/40 border border-emerald-700/50 rounded-xl text-emerald-300 font-semibold text-xs leading-relaxed">
-          🎉 Luar biasa! Seluruh kriteria KPI aktif sudah mencapai target 1 bulan (Selisih ≥ 0, ON PAR & 100% poin penuh). Fokus dorong seluruh kategori menuju EXCELLENT (≥150%)!
-        </div>`;
+        visualEl.innerHTML = `
+          <div class="p-4 bg-emerald-950/40 border border-emerald-700/40 rounded-2xl text-emerald-300 font-semibold text-xs leading-relaxed">
+            🎉 Luar biasa! Seluruh kriteria KPI aktif sudah mencapai target 1 bulan (Selisih ≥ 0, ON PAR &amp; 100% poin penuh). Fokus dorong seluruh kategori menuju EXCELLENT (≥150%)!
+          </div>
+        `;
       } else {
         visualEl.innerHTML = priorityItems.map((item, i) => {
           const fmtRpOrTrx = (v) => item.unit === 'Rp' ? 'Rp ' + formatNum(Math.round(v), 0) : formatExactNum(Number(v.toFixed(2))) + ' Trx';
@@ -642,36 +1062,36 @@
             : 'Hari terakhir';
 
           return `
-            <div class="p-3.5 bg-slate-900/90 border border-slate-800 rounded-xl space-y-2">
-              <div class="flex justify-between items-center gap-2">
+            <div class="p-3.5 bg-slate-950/70 border border-slate-800 rounded-xl space-y-2">
+              <div class="flex justify-between items-start gap-2">
                 <span class="font-bold text-white text-xs">Prioritas ${i + 1}: ${item.id}. ${item.name}</span>
-                <span class="text-xs font-bold text-amber-400">
-                  ${item.unearnedPoin > 0 ? `Potensi +${formatNum(item.unearnedPoin, 2)} poin` : 'Poin 100% Aman (Tutup Selisih Bln)'}
+                <span class="text-[11px] font-bold text-amber-400 shrink-0">
+                  ${item.unearnedPoin > 0 ? `Potensi +${formatNum(item.unearnedPoin, 2)}` : 'Poin 100%'}
                 </span>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
-                <div class="bg-slate-950/70 rounded-lg p-2 border border-slate-800/80">
-                  <div class="text-slate-400">Target 1 Bln</div>
+                <div class="bg-slate-900/80 rounded-lg p-2 border border-slate-800/70">
+                  <div class="text-slate-400 text-[10px]">Target 1 Bln</div>
                   <div class="font-semibold text-slate-200">${fmtRpOrTrx(item.target1Bln)}</div>
                 </div>
-                <div class="bg-slate-950/70 rounded-lg p-2 border border-slate-800/80">
-                  <div class="text-slate-400">Akm Aktual (${meta.hariBerjalan} hr)</div>
+                <div class="bg-slate-900/80 rounded-lg p-2 border border-slate-800/70">
+                  <div class="text-slate-400 text-[10px]">Akm (${meta.hariBerjalan} hr)</div>
                   <div class="font-semibold text-sky-300">${fmtRpOrTrx(item.akmAktual)}</div>
                 </div>
-                <div class="bg-slate-950/70 rounded-lg p-2 border border-slate-800/80">
-                  <div class="text-slate-400">Selisih</div>
-                  <div class="font-bold text-rose-400">${item.selisih < 0 ? '-' : '+'}${fmtRpOrTrx(Math.abs(item.selisih))}</div>
+                <div class="bg-slate-900/80 rounded-lg p-2 border border-slate-800/70">
+                  <div class="text-slate-400 text-[10px]">Selisih</div>
+                  <div class="font-bold ${item.selisih < 0 ? 'text-rose-400' : 'text-emerald-400'}">${item.selisih < 0 ? '-' : '+'}${fmtRpOrTrx(Math.abs(item.selisih))}</div>
                 </div>
-                <div class="bg-slate-950/70 rounded-lg p-2 border border-slate-800/80">
-                  <div class="text-slate-400">Ach (vs PAR)</div>
+                <div class="bg-slate-900/80 rounded-lg p-2 border border-slate-800/70">
+                  <div class="text-slate-400 text-[10px]">Ach (vs PAR)</div>
                   <div class="font-bold ${item.ach >= 100 ? 'text-emerald-400' : item.ach >= 95 ? 'text-sky-400' : 'text-rose-400'}">${formatNum(item.ach, 2)}%</div>
                 </div>
               </div>
               <div class="pt-1.5 border-t border-slate-800/80 flex flex-wrap justify-between items-center gap-2 text-[11px]">
                 <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold">
-                  Target Perhari (${meta.sisaHari} hr): ${dailyTxt}
+                  Target/hr (${meta.sisaHari} hr): ${dailyTxt}
                 </span>
-                ${item.ach < 95 && meta.sisaHari > 0 ? `<span class="text-[10px] text-sky-300">Minimal ke 95% (GOOD): ${item.unit === 'Rp' ? 'Rp ' : ''}${formatNum(item.wajibHarian95, 0)}${item.unit === 'Trx' ? ' Trx' : ''}/hr</span>` : ''}
+                ${item.ach < 95 && meta.sisaHari > 0 ? `<span class="text-[10px] text-sky-300">Ke 95%: ${item.unit === 'Rp' ? 'Rp ' : ''}${formatNum(item.wajibHarian95, 0)}${item.unit === 'Trx' ? ' Trx' : ''}/hr</span>` : ''}
               </div>
             </div>
           `;
@@ -679,14 +1099,25 @@
       }
 
       // 2. Generate WhatsApp Text Format
+      if (activeItems.length === 0) {
+        document.getElementById('waReportOutput').value = `*KPI ${meta.namaBulan}*
+Update tgl: ${meta.formattedDate} (Berjalan ${meta.hariBerjalan}/${meta.hariKerja} hr | Sisa ${meta.sisaHari} hari)
+Toko: ${meta.namaToko}
+
+*TTL POINT*
+Kpi Ach: -
+Kpi proses: ${meta.kpiProses}
+
+(Silakan isi angka Target & Aktual pada halaman Input KPI untuk men-generate laporan analisa otomatis.)`;
+        return;
+      }
+
       const infoSisa = meta.sisaHari > 0 ? `Sisa ${meta.sisaHari} hari` : 'Hari terakhir bulan ini';
       const parBesokNote = meta.sisaHari > 0 ? ` | Besok ${formatNum(meta.parPctBesok, 2)}%` : '';
 
       let listTidakDapat = '';
       if (notFullPoinItems.length === 0) {
-        listTidakDapat = activeItems.length === 0
-          ? '1. Belum ada data target aktif\n'
-          : '1. Nihil (Semua kriteria aktif sudah ON PAR ≥100% / poin penuh)\n';
+        listTidakDapat = '1. Nihil (Semua kriteria aktif sudah ON PAR ≥100% / poin penuh)\n';
       } else {
         notFullPoinItems.forEach((item, idx) => {
           const fmtU = (v) => item.unit === 'Rp' ? `Rp ${formatNum(Math.round(v), 0)}` : `${formatExactNum(Number(v.toFixed(2)))} trx`;
@@ -701,9 +1132,11 @@
       } else {
         priorityItems.forEach((item, idx) => {
           const fmtDaily = meta.sisaHari > 0
-            ? (item.unit === 'Rp'
-                ? `*Rp ${formatNum(item.wajibHarian, 0)}/hari* (Selisih ÷ ${meta.sisaHari} = ${formatNum(item.targetPerHari, 3)})`
-                : `*${formatNum(item.wajibHarian, 0)} trx/hari* (Selisih ÷ ${meta.sisaHari} = ${formatNum(item.targetPerHari, 3)})`)
+            ? (item.selisih < 0
+                ? (item.unit === 'Rp'
+                    ? `*Rp ${formatNum(item.wajibHarian, 0)}/hari* (Selisih ÷ ${meta.sisaHari} = ${formatNum(item.targetPerHari, 3)})`
+                    : `*${formatNum(item.wajibHarian, 0)} trx/hari* (Selisih ÷ ${meta.sisaHari} = ${formatNum(item.targetPerHari, 3)})`)
+                : 'Target 1 Bln Tercapai')
             : `Hari terakhir, kurang ${item.unit === 'Rp' ? 'Rp ' : ''}${formatNum(Math.abs(item.selisih), 0)}`;
           listDikejar += `${idx + 1}. ${item.id}. ${item.name} (+${formatNum(item.unearnedPoin, 2)} poin) – Target Perhari: ${fmtDaily}\n`;
         });
@@ -763,58 +1196,70 @@ Target Tambahan: +${formatNum(komitmenTambah, 2)} poin (${komitmenNama.length > 
 
     function copyReport() {
       const textarea = document.getElementById('waReportOutput');
-      textarea.select();
-      textarea.setSelectionRange(0, 99999);
-
+      const text = textarea.value;
       const onSuccess = () => {
+        showToast('Laporan WhatsApp berhasil disalin!');
         const btn = document.getElementById('btnCopy');
-        const originalHtml = btn.innerHTML;
-        btn.innerHTML = '<span>✅</span> Tersalin!';
-        btn.classList.replace('bg-emerald-600', 'bg-sky-600');
-        setTimeout(() => {
-          btn.innerHTML = originalHtml;
-          btn.classList.replace('bg-sky-600', 'bg-emerald-600');
-        }, 2000);
+        if (btn) {
+          const orig = btn.innerHTML;
+          btn.innerHTML = '<span>✅</span> Tersalin!';
+          btn.classList.replace('bg-emerald-600', 'bg-sky-600');
+          setTimeout(() => {
+            btn.innerHTML = orig;
+            btn.classList.replace('bg-sky-600', 'bg-emerald-600');
+          }, 1800);
+        }
       };
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(textarea.value).then(onSuccess).catch(() => {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(() => {
+          textarea.select();
+          textarea.setSelectionRange(0, text.length);
           document.execCommand('copy');
           onSuccess();
         });
       } else {
+        textarea.select();
+        textarea.setSelectionRange(0, text.length);
         document.execCommand('copy');
         onSuccess();
       }
     }
 
     function resetForm() {
-      kpiItems = kpiItems.map(item => ({ ...item, target: 0, actual: 0 }));
-      renderTable();
+      kpiItems = kpiItems.map(item => ({ ...item, target: '', actual: '' }));
+      document.getElementById('kpiProses').value = '';
+      renderAllViews();
       calculateAll();
+      showToast('Tampilan dibersihkan', '🧹');
     }
 
     function loadPreset(type) {
+      document.getElementById('presetMenu').classList.add('hidden');
       document.getElementById('modeInput').value = 'spd';
       prevMode = 'spd';
+
       if (type === 'gambar19') {
         document.getElementById('tglUpdate').value = '2026-12-19';
         document.getElementById('hariBerjalan').value = 19;
         document.getElementById('hariKerja').value = 31;
         kpiItems = JSON.parse(JSON.stringify(presetGambar19));
+        showToast('Contoh Excel (19 Des) dimuat', '📊');
       } else if (type === 'data09') {
         document.getElementById('tglUpdate').value = '2026-12-09';
         document.getElementById('hariBerjalan').value = 9;
         document.getElementById('hariKerja').value = 31;
         kpiItems = JSON.parse(JSON.stringify(presetData09));
+        showToast('Data 09 Des (6 Kriteria) dimuat', '📊');
       }
-      renderTable();
+
+      renderAllViews();
       calculateAll();
     }
 
     // Inisialisasi
     loadState();
-    renderTable();
+    renderAllViews();
     calculateAll();
   </script>
 </body>
