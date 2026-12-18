@@ -35,19 +35,22 @@
 </head>
 <body class="min-h-screen p-3 md:p-6">
 
-  <div class="max-w-6xl mx-auto space-y-6">
+  <div class="max-w-7xl mx-auto space-y-6">
     <!-- Header -->
     <div class="card-dark rounded-2xl p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-l-4 border-l-sky-500">
       <div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <span class="px-2.5 py-0.5 text-xs font-bold bg-sky-500/20 text-sky-400 rounded-full border border-sky-500/30">KPI ANALYZER PRO</span>
-          <span class="text-xs text-slate-400">Skema Poin Proporsional (95% – 100%)</span>
+          <span class="text-xs text-slate-400">SPD &bull; Target 1 Bulan &bull; Akm Aktual &bull; Selisih &bull; Target Perhari</span>
         </div>
         <h1 class="text-xl md:text-2xl font-extrabold text-white mt-1 tracking-tight">ANALISA PENCAPAIAN KPI TOKO</h1>
       </div>
       <div class="flex flex-wrap gap-2 w-full md:w-auto">
-        <button onclick="loadPreset('latest')" class="px-3 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700 rounded-lg transition">
-          Muat Data Contoh (09 Des)
+        <button onclick="loadPreset('gambar19')" class="px-3 py-2 text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 rounded-lg transition">
+          Contoh Gambar (19 Des)
+        </button>
+        <button onclick="loadPreset('data09')" class="px-3 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700 rounded-lg transition">
+          Data 09 Des (6 Kriteria)
         </button>
         <button onclick="resetForm()" class="px-3 py-2 text-xs font-semibold bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 border border-rose-800/50 rounded-lg transition">
           Reset Angka
@@ -58,55 +61,89 @@
     <!-- Pengaturan Umum -->
     <div class="card-dark rounded-2xl p-5">
       <h2 class="text-sm font-bold uppercase tracking-wider text-sky-400 mb-4 flex items-center gap-2">
-        <span>⚙️</span> Pengaturan Periode & Identitas Toko
+        <span>⚙️</span> Pengaturan Tanggal Update, Hari Kerja & Identitas Toko
       </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4">
+        <div class="lg:col-span-2">
           <label class="block text-xs font-medium text-slate-400 mb-1">Kode & Nama Toko</label>
           <input type="text" id="namaToko" value="TCPD RUKO PROMINENT NO 17-18" oninput="calculateAll()" class="input-dark w-full px-3 py-2 rounded-lg text-sm font-semibold" />
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">Tanggal Update Data</label>
-          <input type="date" id="tglUpdate" value="2026-12-09" onchange="calculateAll()" class="input-dark w-full px-3 py-2 rounded-lg text-sm font-semibold" />
+          <label class="block text-xs font-medium text-slate-400 mb-1">Tgl Update</label>
+          <input type="date" id="tglUpdate" value="2026-12-19" onchange="onDateChange()" class="input-dark w-full px-3 py-2 rounded-lg text-sm font-semibold" />
         </div>
         <div>
-          <label class="block text-xs font-medium text-slate-400 mb-1">Poin KPI Proses Saat Ini</label>
-          <input type="text" id="kpiProses" placeholder="Contoh: 85,50 atau -" oninput="calculateAll()" class="input-dark w-full px-3 py-2 rounded-lg text-sm font-semibold" />
+          <label class="block text-xs font-medium text-slate-400 mb-1">Mode Input</label>
+          <select id="modeInput" onchange="onModeChange()" class="input-dark w-full px-2.5 py-2 rounded-lg text-xs font-semibold">
+            <option value="spd" selected>Target SPD & Aktual</option>
+            <option value="full">Target 1 Bln & Akm Aktual</option>
+          </select>
         </div>
-        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 flex flex-col justify-center">
-          <div class="text-xs text-slate-400">Sisa Hari Kerja Bulan Ini</div>
-          <div class="flex items-baseline gap-2 mt-0.5">
-            <span id="sisaHariDisplay" class="text-2xl font-extrabold text-emerald-400">22</span>
-            <span class="text-xs text-slate-400">Hari (<span id="infoBulanDisplay">dari 31 hari</span>)</span>
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Hari Berjalan</label>
+          <input type="number" id="hariBerjalan" min="1" max="31" value="19" oninput="calculateAll()" class="input-dark w-full px-3 py-2 rounded-lg text-sm font-semibold text-center" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Hari Kerja</label>
+          <input type="number" id="hariKerja" min="1" max="31" value="31" oninput="calculateAll()" class="input-dark w-full px-3 py-2 rounded-lg text-sm font-semibold text-center" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Poin KPI Proses</label>
+          <input type="text" id="kpiProses" placeholder="Contoh: 85,50" oninput="calculateAll()" class="input-dark w-full px-3 py-2 rounded-lg text-sm font-semibold" />
+        </div>
+      </div>
+
+      <!-- Strip Info Hari & Rumus -->
+      <div class="mt-4 pt-4 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-2.5 flex justify-between items-center">
+          <span class="text-slate-400">Hari Berjalan / Kerja</span>
+          <span class="font-bold text-sky-400"><span id="hariBerjalanDisplay">19</span> / <span id="hariKerjaDisplay">31</span> hari</span>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-2.5 flex justify-between items-center">
+          <span class="text-slate-400">Sisa Hari Kerja</span>
+          <span class="font-extrabold text-emerald-400 text-sm"><span id="sisaHariDisplay">12</span> hari</span>
+        </div>
+        <div class="bg-indigo-950/40 border border-indigo-500/30 rounded-xl px-4 py-2.5 flex justify-between items-center">
+          <div>
+            <div class="text-indigo-300 font-semibold">% PAR Ideal (S/D)</div>
+            <div class="text-[10px] text-slate-400" id="parBesokPctDisplay">Besok: 64,52%</div>
           </div>
+          <span class="font-extrabold text-indigo-300 text-base" id="parPctDisplay">61,29%</span>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-2.5 flex flex-col justify-center text-[11px] text-slate-400">
+          <div><strong class="text-slate-200">Selisih</strong> = Akm Aktual − Target 1 Bulan</div>
+          <div><strong class="text-slate-200">Target Perhari</strong> = Selisih ÷ Sisa Hari</div>
         </div>
       </div>
     </div>
 
-    <!-- Input Data KPI -->
+    <!-- Tabel Utama KPI -->
     <div class="card-dark rounded-2xl p-5 overflow-hidden">
       <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
         <h2 class="text-sm font-bold uppercase tracking-wider text-sky-400 flex items-center gap-2">
-          <span>📊</span> Input Target & Aktual KPI
+          <span>📊</span> Perhitungan KPI, Selisih & Target Perhari
         </h2>
         <div class="text-xs text-slate-400">
-          *Poin Proporsional aktif otomatis pada rentang Ach <strong class="text-sky-400">95% – 100%</strong>
+          *Urutan kolom sesuai format Excel: <strong class="text-amber-300">Target SPD &rarr; Aktual &rarr; Target 1 Bln &rarr; Akm Aktual &rarr; Selisih &rarr; Target Perhari</strong>
         </div>
       </div>
 
       <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse min-w-[880px]">
+        <table class="w-full text-left border-collapse min-w-[1320px]">
           <thead>
             <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400 bg-slate-900/50">
               <th class="py-3 px-3">Kriteria KPI</th>
-              <th class="py-3 px-2 text-center w-24">% Kontribusi</th>
-              <th class="py-3 px-2 text-right w-36">Target</th>
-              <th class="py-3 px-2 text-right w-36">Aktual</th>
-              <th class="py-3 px-2 text-center w-24">Ach (%)</th>
-              <th class="py-3 px-2 text-center w-28">Status</th>
-              <th class="py-3 px-2 text-center w-24">Poin</th>
-              <th class="py-3 px-2 text-right w-32">Gap ke 100%</th>
-              <th class="py-3 px-3 text-right w-32">Target / Hari</th>
+              <th class="py-3 px-2 text-center w-20">% Bobot</th>
+              <th class="py-3 px-2 text-right w-32 bg-amber-500/10 text-amber-300" id="thInputTarget">Target SPD</th>
+              <th class="py-3 px-2 text-right w-32 bg-amber-500/10 text-amber-300" id="thInputActual">Aktual</th>
+              <th class="py-3 px-2 text-right w-32 bg-amber-500/10 text-amber-300">Target 1 Bulan</th>
+              <th class="py-3 px-2 text-right w-32 bg-amber-500/10 text-amber-300">Akm Aktual</th>
+              <th class="py-3 px-2 text-right w-32 bg-amber-500/10 text-amber-300">Selisih</th>
+              <th class="py-3 px-2 text-right w-40 bg-amber-500/10 text-emerald-300">Target Perhari</th>
+              <th class="py-3 px-2 text-right w-32 text-indigo-300">Target PAR (S/D)</th>
+              <th class="py-3 px-2 text-center w-20">Ach (%)</th>
+              <th class="py-3 px-2 text-center w-24">Status</th>
+              <th class="py-3 px-3 text-center w-20">Poin</th>
             </tr>
           </thead>
           <tbody id="kpiTableBody" class="divide-y divide-slate-800/70 text-sm">
@@ -116,9 +153,12 @@
             <tr class="bg-slate-900/90 font-bold border-t-2 border-slate-700">
               <td class="py-3 px-3 text-white">TOTAL SKOR SEMENTARA</td>
               <td class="py-3 px-2 text-center text-sky-400" id="totalKontribusi">100,00</td>
+              <td colspan="4" class="py-3 px-2 text-right text-slate-400 text-xs font-normal" id="onParCountDisplay">ON PAR: 0 / 1 kriteria aktif</td>
               <td colspan="4" class="py-3 px-2 text-right text-slate-400 text-xs font-normal">Total Poin KPI Ach Terkumpul:</td>
-              <td class="py-3 px-2 text-center text-lg text-emerald-400" id="totalPoinDisplay">0,09</td>
-              <td colspan="2" class="py-3 px-3 text-right text-xs text-amber-400" id="poinTertahanDisplay">Tertahan: 99,91 poin</td>
+              <td colspan="2" class="py-3 px-3 text-center">
+                <div class="text-lg text-emerald-400" id="totalPoinDisplay">0,00</div>
+                <div class="text-[10px] text-amber-400 font-normal" id="poinTertahanDisplay">Tertahan: 0,00 poin</div>
+              </td>
             </tr>
           </tfoot>
         </table>
@@ -131,15 +171,17 @@
       <div class="card-dark rounded-2xl p-5 flex flex-col justify-between">
         <div>
           <h2 class="text-sm font-bold uppercase tracking-wider text-emerald-400 mb-4 flex items-center gap-2">
-            <span>🎯</span> Ringkasan Prioritas & Target Mingguan
+            <span>🎯</span> Ringkasan Prioritas & Beban Target Perhari
           </h2>
           <div id="visualSummary" class="space-y-3 text-sm text-slate-300">
             <!-- Injected via JS -->
           </div>
         </div>
         <div class="mt-5 pt-4 border-t border-slate-800 text-xs text-slate-400 space-y-1">
-          <div>• <strong>GOOD (95% – 99,99%):</strong> Poin dihitung proporsional = <code>((Ach - 95) / 5) × Bobot</code></div>
-          <div>• <strong>BEST (100% – 149,99%) & EXCELLENT (≥150%):</strong> Poin penuh 100% sesuai bobot</div>
+          <div>• <strong>Target 1 Bulan</strong> = <code>Target SPD × Hari Kerja</code> &nbsp;|&nbsp; <strong>Akm Aktual</strong> = <code>Aktual × Hari Berjalan</code></div>
+          <div>• <strong>Selisih</strong> = <code>Akm Aktual − Target 1 Bulan</code> &nbsp;|&nbsp; <strong>Target Perhari</strong> = <code>Selisih ÷ Sisa Hari</code></div>
+          <div>• <strong>Target PAR (S/D)</strong> = <code>Target SPD × Hari Berjalan</code> &nbsp;|&nbsp; <strong>GOOD (95%–99,99%)</strong> proporsional: <code>((Ach − 95) ÷ 5) × Bobot</code></div>
+          <div>• <strong>BEST (100%–149,99%) & EXCELLENT (≥150%):</strong> Poin penuh 100% sesuai bobot</div>
         </div>
       </div>
 
@@ -153,7 +195,7 @@
             <span>📋</span> Salin Laporan
           </button>
         </div>
-        <textarea id="waReportOutput" rows="18" class="input-dark w-full p-3.5 rounded-xl text-xs font-mono leading-relaxed text-slate-200 resize-y" readonly></textarea>
+        <textarea id="waReportOutput" rows="22" class="input-dark w-full p-3.5 rounded-xl text-xs font-mono leading-relaxed text-slate-200 resize-y" readonly></textarea>
       </div>
     </div>
 
@@ -164,6 +206,8 @@
   </div>
 
   <script>
+    const STORAGE_KEY = 'kpi_analyzer_v3_spd';
+
     const strategies = {
       'DRY OFFLINE': 'Genjot cross-selling item promo Paling Murah, tebus murah, dan produk kebutuhan rumah tangga bernilai tinggi saat transaksi di kasir.',
       'FOOD OFFLINE': 'Maksimalkan penawaran impulse buying di kasir (Saybread/roti, minuman dingin chiller, es krim, snack) serta pastikan display selalu full facing.',
@@ -173,7 +217,16 @@
       'VIRTUAL FEE BASE': 'Wajibkan kasir menawarkan pembayaran tagihan rutin (listrik/token PLN, PDAM, BPJS, cicilan multifinance, dan top-up e-wallet) ke setiap pelanggan.'
     };
 
-    let kpiItems = [
+    const presetGambar19 = [
+      { id: 'A', name: 'DRY OFFLINE', unit: 'Rp', contrib: 82.31, target: 8000000, actual: 7000000 },
+      { id: 'B', name: 'FOOD OFFLINE', unit: 'Rp', contrib: 11.43, target: 0, actual: 0 },
+      { id: 'C', name: 'DRY ONLINE', unit: 'Rp', contrib: 3.25, target: 0, actual: 0 },
+      { id: 'D', name: 'FOOD ONLINE', unit: 'Rp', contrib: 1.00, target: 0, actual: 0 },
+      { id: 'E', name: 'VIRTUAL MARGIN BASE', unit: 'Rp', contrib: 1.00, target: 0, actual: 0 },
+      { id: 'F', name: 'VIRTUAL FEE BASE', unit: 'Trx', contrib: 1.00, target: 0, actual: 0 }
+    ];
+
+    const presetData09 = [
       { id: 'A', name: 'DRY OFFLINE', unit: 'Rp', contrib: 82.31, target: 8553140, actual: 7872900 },
       { id: 'B', name: 'FOOD OFFLINE', unit: 'Rp', contrib: 11.43, target: 1118180, actual: 974719 },
       { id: 'C', name: 'DRY ONLINE', unit: 'Rp', contrib: 3.25, target: 338039, actual: 313148 },
@@ -182,11 +235,97 @@
       { id: 'F', name: 'VIRTUAL FEE BASE', unit: 'Trx', contrib: 1.00, target: 44, actual: 42 }
     ];
 
+    let kpiItems = JSON.parse(JSON.stringify(presetGambar19));
+    let prevMode = 'spd';
+
     function formatNum(num, decimals = 0) {
       return Number(num).toLocaleString('id-ID', {
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals
       });
+    }
+
+    function formatExactNum(num) {
+      return Number.isInteger(num)
+        ? formatNum(num, 0)
+        : formatNum(num, 3);
+    }
+
+    function formatVal(val, unit, decimals = 0) {
+      if (unit === 'Rp') return 'Rp ' + formatNum(val, decimals);
+      return (Number.isInteger(val) ? formatNum(val, 0) : formatNum(val, decimals)) + ' Trx';
+    }
+
+    function saveState() {
+      try {
+        const state = {
+          namaToko: document.getElementById('namaToko').value,
+          tglUpdate: document.getElementById('tglUpdate').value,
+          modeInput: document.getElementById('modeInput').value,
+          hariBerjalan: document.getElementById('hariBerjalan').value,
+          hariKerja: document.getElementById('hariKerja').value,
+          kpiProses: document.getElementById('kpiProses').value,
+          kpiItems
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const state = JSON.parse(raw);
+        if (state.namaToko !== undefined) document.getElementById('namaToko').value = state.namaToko;
+        if (state.tglUpdate) document.getElementById('tglUpdate').value = state.tglUpdate;
+        if (state.modeInput === 'spd' || state.modeInput === 'full') {
+          document.getElementById('modeInput').value = state.modeInput;
+          prevMode = state.modeInput;
+        }
+        if (state.hariBerjalan) document.getElementById('hariBerjalan').value = state.hariBerjalan;
+        if (state.hariKerja) document.getElementById('hariKerja').value = state.hariKerja;
+        if (state.kpiProses !== undefined) document.getElementById('kpiProses').value = state.kpiProses;
+        if (Array.isArray(state.kpiItems) && state.kpiItems.length > 0) kpiItems = state.kpiItems;
+      } catch (e) {}
+    }
+
+    function onDateChange() {
+      const dateStr = document.getElementById('tglUpdate').value;
+      if (dateStr) {
+        const parts = dateStr.split('-');
+        const year = parseInt(parts[0]);
+        const month = parseInt(parts[1]);
+        const day = parseInt(parts[2]);
+        const daysInMonth = new Date(year, month, 0).getDate();
+        if (!isNaN(day) && day >= 1) document.getElementById('hariBerjalan').value = day;
+        if (!isNaN(daysInMonth) && daysInMonth >= 1) document.getElementById('hariKerja').value = daysInMonth;
+      }
+      calculateAll();
+    }
+
+    function onModeChange() {
+      const newMode = document.getElementById('modeInput').value;
+      const hariKerja = Math.max(1, parseInt(document.getElementById('hariKerja').value) || 31);
+      const hariBerjalan = Math.max(1, parseInt(document.getElementById('hariBerjalan').value) || 1);
+
+      if (newMode !== prevMode) {
+        if (prevMode === 'spd' && newMode === 'full') {
+          kpiItems = kpiItems.map(item => ({
+            ...item,
+            target: Math.round(item.target * hariKerja),
+            actual: Math.round(item.actual * hariBerjalan)
+          }));
+        } else if (prevMode === 'full' && newMode === 'spd') {
+          kpiItems = kpiItems.map(item => ({
+            ...item,
+            target: item.unit === 'Rp' ? Math.round(item.target / hariKerja) : Number((item.target / hariKerja).toFixed(2)),
+            actual: item.unit === 'Rp' ? Math.round(item.actual / hariBerjalan) : Number((item.actual / hariBerjalan).toFixed(2))
+          }));
+        }
+        prevMode = newMode;
+        renderTable();
+      }
+      calculateAll();
     }
 
     function renderTable() {
@@ -197,29 +336,32 @@
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-800/40 transition';
         tr.innerHTML = `
-          <td class="py-2.5 px-3 font-semibold text-white">
+          <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">
             <span class="text-sky-400 mr-1">${item.id}.</span> ${item.name}
           </td>
           <td class="py-2 px-2">
-            <input type="number" step="0.01" value="${item.contrib}" 
+            <input type="number" step="0.01" value="${item.contrib}"
               oninput="updateItem(${index}, 'contrib', this.value)"
               class="input-dark w-full px-2 py-1.5 rounded text-center text-xs font-semibold" />
           </td>
           <td class="py-2 px-2">
-            <input type="number" value="${item.target}" 
+            <input type="number" step="any" value="${item.target}"
               oninput="updateItem(${index}, 'target', this.value)"
               class="input-dark w-full px-2 py-1.5 rounded text-right text-xs font-semibold" />
           </td>
           <td class="py-2 px-2">
-            <input type="number" value="${item.actual}" 
+            <input type="number" step="any" value="${item.actual}"
               oninput="updateItem(${index}, 'actual', this.value)"
               class="input-dark w-full px-2 py-1.5 rounded text-right text-xs font-semibold text-sky-300" />
           </td>
-          <td class="py-2.5 px-2 text-center font-bold" id="ach_${index}">0%</td>
+          <td class="py-2.5 px-2 text-right text-xs font-semibold text-slate-200 whitespace-nowrap" id="target1Bln_${index}">-</td>
+          <td class="py-2.5 px-2 text-right text-xs font-semibold text-sky-300 whitespace-nowrap" id="akmAktual_${index}">-</td>
+          <td class="py-2.5 px-2 text-right text-xs font-bold whitespace-nowrap" id="selisih_${index}">-</td>
+          <td class="py-2.5 px-2 text-right whitespace-nowrap" id="targetPerhari_${index}">-</td>
+          <td class="py-2.5 px-2 text-right whitespace-nowrap" id="targetPAR_${index}">-</td>
+          <td class="py-2.5 px-2 text-center whitespace-nowrap" id="ach_${index}">-</td>
           <td class="py-2.5 px-2 text-center" id="status_${index}">-</td>
-          <td class="py-2.5 px-2 text-center font-bold text-emerald-400" id="poin_${index}">-</td>
-          <td class="py-2.5 px-2 text-right font-medium text-amber-300" id="gap100_${index}">-</td>
-          <td class="py-2.5 px-3 text-right font-bold text-sky-400" id="daily100_${index}">-</td>
+          <td class="py-2.5 px-3 text-center font-bold text-emerald-400 text-xs" id="poin_${index}">-</td>
         `;
         tbody.appendChild(tr);
       });
@@ -232,9 +374,12 @@
 
     function calculateAll() {
       const dateStr = document.getElementById('tglUpdate').value;
-      let sisaHari = 1;
-      let totalHariBulan = 31;
-      let formattedDate = '09/12/2026';
+      const modeInput = document.getElementById('modeInput').value;
+
+      document.getElementById('thInputTarget').innerText = modeInput === 'spd' ? 'Target SPD' : 'Target 1 Bulan';
+      document.getElementById('thInputActual').innerText = modeInput === 'spd' ? 'Aktual' : 'Akm Aktual';
+
+      let formattedDate = '19/12/2026';
       let namaBulan = 'DESEMBER';
 
       if (dateStr) {
@@ -242,165 +387,330 @@
         const year = parseInt(parts[0]);
         const month = parseInt(parts[1]);
         const day = parseInt(parts[2]);
-
-        totalHariBulan = new Date(year, month, 0).getDate();
-        sisaHari = Math.max(1, totalHariBulan - day);
         formattedDate = `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}`;
-
         const bulanList = ['JANUARI','FEBRUARI','MARET','APRIL','MEI','JUNI','JULI','AGUSTUS','SEPTEMBER','OKTOBER','NOVEMBER','DESEMBER'];
         namaBulan = bulanList[month - 1];
       }
 
+      let hariKerja = parseInt(document.getElementById('hariKerja').value);
+      if (isNaN(hariKerja) || hariKerja < 1) hariKerja = 31;
+
+      let hariBerjalan = parseInt(document.getElementById('hariBerjalan').value);
+      if (isNaN(hariBerjalan) || hariBerjalan < 1) hariBerjalan = 1;
+      if (hariBerjalan > hariKerja) hariBerjalan = hariKerja;
+
+      const sisaHari = Math.max(0, hariKerja - hariBerjalan);
+      const parPct = hariKerja > 0 ? (hariBerjalan / hariKerja) * 100 : 0;
+      const parPctBesok = hariKerja > 0 ? Math.min(100, ((hariBerjalan + 1) / hariKerja) * 100) : 100;
+
+      document.getElementById('hariBerjalanDisplay').innerText = hariBerjalan;
+      document.getElementById('hariKerjaDisplay').innerText = hariKerja;
       document.getElementById('sisaHariDisplay').innerText = sisaHari;
-      document.getElementById('infoBulanDisplay').innerText = `dari ${totalHariBulan} hari`;
+      document.getElementById('parPctDisplay').innerText = formatNum(parPct, 2) + '%';
+      document.getElementById('parBesokPctDisplay').innerText =
+        sisaHari > 0 ? `Besok: ${formatNum(parPctBesok, 2)}%` : 'Akhir periode (100%)';
 
       let totalContrib = 0;
       let totalPoin = 0;
+      let activeContrib = 0;
+      let activeCount = 0;
+      let onParCount = 0;
 
       const evaluatedItems = kpiItems.map((item, idx) => {
         totalContrib += item.contrib;
-        const ach = item.target > 0 ? (item.actual / item.target) * 100 : 0;
 
-        let status = 'BELUM';
-        let badgeHtml = '<span class="px-2 py-0.5 text-[10px] font-bold bg-rose-500/20 text-rose-400 rounded border border-rose-500/30">BELUM</span>';
+        // Perhitungan inti sesuai gambar contoh Excel:
+        // Target 1 Bulan = Target SPD × Hari Kerja
+        // Akm Aktual     = Aktual × Hari Berjalan
+        // Selisih        = Akm Aktual − Target 1 Bulan
+        // Target Perhari = Selisih ÷ Sisa Hari
+        let targetSpd = 0;
+        let aktualSpd = 0;
+        let target1Bln = 0;
+        let akmAktual = 0;
+
+        if (modeInput === 'spd') {
+          targetSpd = item.target;
+          aktualSpd = item.actual;
+          target1Bln = targetSpd * hariKerja;
+          akmAktual = aktualSpd * hariBerjalan;
+        } else {
+          target1Bln = item.target;
+          akmAktual = item.actual;
+          targetSpd = hariKerja > 0 ? target1Bln / hariKerja : 0;
+          aktualSpd = hariBerjalan > 0 ? akmAktual / hariBerjalan : 0;
+        }
+
+        const selisih = akmAktual - target1Bln;
+        const targetPerHari = sisaHari > 0 ? selisih / sisaHari : null;
+        const wajibHarian = (targetPerHari !== null && selisih < 0) ? Math.ceil(Math.abs(targetPerHari)) : 0;
+
+        const targetPAR = targetSpd * hariBerjalan;
+        const targetPARBesok = hariBerjalan < hariKerja ? targetSpd * (hariBerjalan + 1) : target1Bln;
+
+        // Target 95% (GOOD) & 150% (EXCELLENT) untuk referensi
+        const selisih95 = akmAktual - (target1Bln * 0.95);
+        const wajibHarian95 = (sisaHari > 0 && selisih95 < 0) ? Math.ceil(Math.abs(selisih95 / sisaHari)) : 0;
+        const selisih150 = akmAktual - (target1Bln * 1.50);
+        const wajibHarian150 = (sisaHari > 0 && selisih150 < 0) ? Math.ceil(Math.abs(selisih150 / sisaHari)) : 0;
+
+        const hasTarget = target1Bln > 0;
+        const ach = hasTarget ? (akmAktual / targetPAR) * 100 : 0;
+        const achBln = hasTarget ? (akmAktual / target1Bln) * 100 : 0;
+        const isOnPar = hasTarget && akmAktual >= targetPAR;
+
+        let status = 'KOSONG';
+        let badgeHtml = '<span class="px-2 py-0.5 text-[10px] font-semibold bg-slate-800 text-slate-400 rounded">-</span>';
         let poin = 0;
 
-        if (ach >= 150) {
-          status = 'EXCELLENT';
-          badgeHtml = '<span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-500/20 text-emerald-400 rounded border border-emerald-500/30">EXCELLENT</span>';
-          poin = item.contrib;
-        } else if (ach >= 100) {
-          status = 'BEST';
-          badgeHtml = '<span class="px-2 py-0.5 text-[10px] font-bold bg-amber-500/20 text-amber-300 rounded border border-amber-500/30">BEST</span>';
-          poin = item.contrib;
-        } else if (ach >= 95) {
-          status = 'GOOD';
-          badgeHtml = '<span class="px-2 py-0.5 text-[10px] font-bold bg-sky-500/20 text-sky-300 rounded border border-sky-500/30">GOOD</span>';
-          // Rumus Proporsional Linear untuk rentang 95% - 100%
-          const ratio = (ach - 95) / 5;
-          poin = Number((ratio * item.contrib).toFixed(2));
+        if (hasTarget) {
+          activeCount++;
+          activeContrib += item.contrib;
+          if (isOnPar) onParCount++;
+
+          if (ach >= 150) {
+            status = 'EXCELLENT';
+            badgeHtml = '<span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-500/20 text-emerald-400 rounded border border-emerald-500/30">EXCELLENT</span>';
+            poin = item.contrib;
+          } else if (ach >= 100) {
+            status = 'BEST';
+            badgeHtml = '<span class="px-2 py-0.5 text-[10px] font-bold bg-amber-500/20 text-amber-300 rounded border border-amber-500/30">BEST</span>';
+            poin = item.contrib;
+          } else if (ach >= 95) {
+            status = 'GOOD';
+            badgeHtml = '<span class="px-2 py-0.5 text-[10px] font-bold bg-sky-500/20 text-sky-300 rounded border border-sky-500/30">GOOD</span>';
+            const ratio = (ach - 95) / 5;
+            poin = Number((ratio * item.contrib).toFixed(2));
+          } else {
+            status = 'BELUM';
+            badgeHtml = '<span class="px-2 py-0.5 text-[10px] font-bold bg-rose-500/20 text-rose-400 rounded border border-rose-500/30">BELUM</span>';
+            poin = 0;
+          }
         }
 
         totalPoin += poin;
 
-        const target95 = item.target * 0.95;
-        const target150 = item.target * 1.50;
+        const fmtBig = (v) => item.unit === 'Rp' ? formatNum(Math.round(v), 0) : formatExactNum(Number(v.toFixed(2)));
+        const fmtExact3 = (v) => formatNum(v, 3);
 
-        const gap95 = Math.max(0, target95 - item.actual);
-        const gap100 = Math.max(0, item.target - item.actual);
-        const gap150 = Math.max(0, target150 - item.actual);
+        // Render DOM
+        document.getElementById(`target1Bln_${idx}`).innerText = hasTarget ? fmtBig(target1Bln) : '-';
+        document.getElementById(`akmAktual_${idx}`).innerText = (hasTarget || akmAktual > 0) ? fmtBig(akmAktual) : '-';
 
-        const daily100 = gap100 > 0 ? Math.ceil(gap100 / sisaHari) : 0;
-        const daily150 = gap150 > 0 ? Math.ceil(gap150 / sisaHari) : 0;
+        const selisihEl = document.getElementById(`selisih_${idx}`);
+        if (!hasTarget) {
+          selisihEl.innerHTML = '<span class="text-slate-500">-</span>';
+        } else if (selisih < 0) {
+          selisihEl.innerHTML = `<span class="text-rose-400">${fmtBig(selisih)}</span>`;
+        } else {
+          selisihEl.innerHTML = `<span class="text-emerald-400">+${fmtBig(selisih)}</span>`;
+        }
+
+        const perhariEl = document.getElementById(`targetPerhari_${idx}`);
+        if (!hasTarget) {
+          perhariEl.innerHTML = '<span class="text-slate-500 text-xs">-</span>';
+        } else if (sisaHari === 0) {
+          perhariEl.innerHTML = selisih < 0
+            ? `<div class="text-xs font-bold text-rose-400">Akhir Bln</div><div class="text-[10px] text-slate-400">Kurang ${fmtBig(Math.abs(selisih))}</div>`
+            : `<div class="text-xs font-bold text-emerald-400">Tercapai ✓</div>`;
+        } else if (selisih < 0) {
+          const rawSigned = fmtExact3(targetPerHari);
+          const needLabel = item.unit === 'Rp'
+            ? `Wajib: Rp ${formatNum(wajibHarian, 0)}/hr`
+            : `Wajib: ${formatNum(wajibHarian, 0)} Trx/hr`;
+          perhariEl.innerHTML = `
+            <div class="font-bold text-rose-400 text-xs">${rawSigned}</div>
+            <div class="text-[10px] text-emerald-400 font-semibold">${needLabel}</div>
+          `;
+        } else {
+          const excNote = wajibHarian150 > 0
+            ? `150%: ${item.unit === 'Rp' ? 'Rp ' : ''}${formatNum(wajibHarian150, 0)}/hr`
+            : 'EXCELLENT ✓';
+          perhariEl.innerHTML = `
+            <div class="font-bold text-emerald-400 text-xs">Tercapai ✓</div>
+            <div class="text-[10px] text-slate-400">${excNote}</div>
+          `;
+        }
+
+        document.getElementById(`targetPAR_${idx}`).innerHTML = hasTarget
+          ? `<div class="font-semibold text-indigo-300 text-xs">${fmtBig(targetPAR)}</div>
+             <div class="text-[10px] text-slate-400">Besok: ${fmtBig(targetPARBesok)}</div>`
+          : '<span class="text-slate-500 text-xs">-</span>';
 
         const achEl = document.getElementById(`ach_${idx}`);
-        achEl.innerText = formatNum(ach, 2) + '%';
-        achEl.className = `py-2.5 px-2 text-center font-bold ${ach >= 100 ? 'text-emerald-400' : ach >= 95 ? 'text-sky-400' : 'text-rose-400'}`;
+        if (!hasTarget) {
+          achEl.innerHTML = '<span class="text-slate-500 text-xs">-</span>';
+        } else {
+          const achColor = ach >= 100 ? 'text-emerald-400' : ach >= 95 ? 'text-sky-400' : 'text-rose-400';
+          achEl.innerHTML = `
+            <div class="font-bold text-xs ${achColor}">${formatNum(ach, 2)}%</div>
+            <div class="text-[10px] text-slate-400">Bln: ${formatNum(achBln, 2)}%</div>
+          `;
+        }
 
-        document.getElementById(`status_${idx}`).innerHTML = badgeHtml;
-        
+        const parTag = !hasTarget
+          ? ''
+          : isOnPar
+            ? '<div class="text-[9px] font-bold text-emerald-400 mt-0.5">ON PAR ✓</div>'
+            : '<div class="text-[9px] font-semibold text-rose-400/90 mt-0.5">&lt; PAR</div>';
+
+        document.getElementById(`status_${idx}`).innerHTML = `<div>${badgeHtml}${parTag}</div>`;
+
         if (poin > 0) {
           const pctPoin = item.contrib > 0 ? Math.round((poin / item.contrib) * 100) : 0;
-          document.getElementById(`poin_${idx}`).innerHTML = status === 'GOOD' 
-            ? `<div>${formatNum(poin, 2)}</div><div class="text-[10px] text-sky-400 font-normal">(${pctPoin}% bobot)</div>`
+          document.getElementById(`poin_${idx}`).innerHTML = status === 'GOOD'
+            ? `<div>${formatNum(poin, 2)}</div><div class="text-[10px] text-sky-400 font-normal">(${pctPoin}%)</div>`
             : formatNum(poin, 2);
         } else {
           document.getElementById(`poin_${idx}`).innerText = '-';
         }
 
-        if (gap100 > 0) {
-          document.getElementById(`gap100_${idx}`).innerText = (item.unit === 'Rp' ? 'Rp ' : '') + formatNum(gap100, 0) + (item.unit === 'Trx' ? ' Trx' : '');
-          document.getElementById(`daily100_${idx}`).innerText = (item.unit === 'Rp' ? 'Rp ' : '') + formatNum(daily100, 0) + (item.unit === 'Trx' ? ' Trx' : '/hr');
-        } else {
-          document.getElementById(`gap100_${idx}`).innerHTML = '<span class="text-emerald-400 text-xs">Tercapai ✓</span>';
-          document.getElementById(`daily100_${idx}`).innerHTML = '<span class="text-slate-400 text-xs">Kejar 150%</span>';
-        }
-
         return {
           ...item,
+          hasTarget,
+          targetSpd,
+          aktualSpd,
+          target1Bln,
+          akmAktual,
+          selisih,
+          targetPerHari,
+          wajibHarian,
+          wajibHarian95,
+          wajibHarian150,
+          targetPAR,
+          targetPARBesok,
           ach,
+          achBln,
+          isOnPar,
           status,
           poin,
-          unearnedPoin: Number(Math.max(0, item.contrib - poin).toFixed(2)),
-          gap95,
-          gap100,
-          gap150,
-          daily100,
-          daily150
+          unearnedPoin: hasTarget ? Number(Math.max(0, item.contrib - poin).toFixed(2)) : 0
         };
       });
 
-      const poinTertahan = Math.max(0, totalContrib - totalPoin);
+      const poinTertahan = Math.max(0, activeContrib - totalPoin);
       document.getElementById('totalKontribusi').innerText = formatNum(totalContrib, 2);
       document.getElementById('totalPoinDisplay').innerText = formatNum(totalPoin, 2);
-      document.getElementById('poinTertahanDisplay').innerText = `Tertahan: ${formatNum(poinTertahan, 2)} poin`;
+      document.getElementById('poinTertahanDisplay').innerText = `Tertahan (aktif): ${formatNum(poinTertahan, 2)} poin`;
+
+      const onParEl = document.getElementById('onParCountDisplay');
+      onParEl.innerText = `ON PAR: ${onParCount} / ${activeCount} kriteria aktif`;
+      onParEl.className = `py-3 px-2 text-right text-xs font-semibold ${activeCount > 0 && onParCount === activeCount ? 'text-emerald-400' : onParCount > 0 ? 'text-amber-300' : 'text-rose-400'}`;
 
       generateReports(evaluatedItems, {
         namaToko: document.getElementById('namaToko').value || 'TOKO',
         formattedDate,
         namaBulan,
+        hariBerjalan,
+        hariKerja,
         sisaHari,
+        parPct,
+        parPctBesok,
         kpiProses: document.getElementById('kpiProses').value || '-',
         totalPoin,
-        totalContrib
+        activeContrib,
+        activeCount,
+        onParCount
       });
+
+      saveState();
     }
 
     function generateReports(items, meta) {
-      const notFullItems = items.filter(i => i.ach < 100);
-      const priorityItems = [...notFullItems].sort((a, b) => b.unearnedPoin - a.unearnedPoin);
+      const activeItems = items.filter(i => i.hasTarget);
+      const needPushItems = activeItems.filter(i => i.ach < 100 || i.selisih < 0);
+      const notFullPoinItems = activeItems.filter(i => i.ach < 100);
+      const priorityItems = [...needPushItems].sort((a, b) => b.unearnedPoin - a.unearnedPoin);
 
       // 1. Visual Summary Card
       const visualEl = document.getElementById('visualSummary');
-      if (priorityItems.length === 0) {
-        visualEl.innerHTML = `<div class="p-4 bg-emerald-950/40 border border-emerald-700/50 rounded-xl text-emerald-300 font-semibold">
-          🎉 Luar biasa! Seluruh kriteria KPI sudah mencapai ≥100% (100 Poin Penuh). Fokus pertahankan stok dan dorong semua kategori menuju EXCELLENT (≥150%)!
+      if (activeItems.length === 0) {
+        visualEl.innerHTML = `<div class="p-4 bg-slate-900 border border-slate-700 rounded-xl text-slate-300 text-xs">
+          Masukkan angka Target SPD & Aktual terlebih dahulu untuk melihat analisa dan target perhari.
+        </div>`;
+      } else if (priorityItems.length === 0) {
+        visualEl.innerHTML = `<div class="p-4 bg-emerald-950/40 border border-emerald-700/50 rounded-xl text-emerald-300 font-semibold text-xs leading-relaxed">
+          🎉 Luar biasa! Seluruh kriteria KPI aktif sudah mencapai target 1 bulan (Selisih ≥ 0, ON PAR & 100% poin penuh). Fokus dorong seluruh kategori menuju EXCELLENT (≥150%)!
         </div>`;
       } else {
-        visualEl.innerHTML = priorityItems.map((item, i) => `
-          <div class="p-3 bg-slate-900/90 border border-slate-800 rounded-xl">
-            <div class="flex justify-between items-center">
-              <span class="font-bold text-white text-xs">Prioritas ${i + 1}: ${item.id}. ${item.name}</span>
-              <span class="text-xs font-bold text-amber-400">Sisa Potensi +${formatNum(item.unearnedPoin, 2)} poin</span>
+        visualEl.innerHTML = priorityItems.map((item, i) => {
+          const fmtRpOrTrx = (v) => item.unit === 'Rp' ? 'Rp ' + formatNum(Math.round(v), 0) : formatExactNum(Number(v.toFixed(2))) + ' Trx';
+          const dailyTxt = meta.sisaHari > 0
+            ? (item.selisih < 0
+                ? `${formatNum(item.targetPerHari, 3)} → Wajib ${item.unit === 'Rp' ? 'Rp ' : ''}${formatNum(item.wajibHarian, 0)}${item.unit === 'Trx' ? ' Trx' : ''}/hr`
+                : 'Target 1 Bln Tercapai')
+            : 'Hari terakhir';
+
+          return `
+            <div class="p-3.5 bg-slate-900/90 border border-slate-800 rounded-xl space-y-2">
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-white text-xs">Prioritas ${i + 1}: ${item.id}. ${item.name}</span>
+                <span class="text-xs font-bold text-amber-400">
+                  ${item.unearnedPoin > 0 ? `Potensi +${formatNum(item.unearnedPoin, 2)} poin` : 'Poin 100% Aman (Tutup Selisih Bln)'}
+                </span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                <div class="bg-slate-950/70 rounded-lg p-2 border border-slate-800/80">
+                  <div class="text-slate-400">Target 1 Bln</div>
+                  <div class="font-semibold text-slate-200">${fmtRpOrTrx(item.target1Bln)}</div>
+                </div>
+                <div class="bg-slate-950/70 rounded-lg p-2 border border-slate-800/80">
+                  <div class="text-slate-400">Akm Aktual (${meta.hariBerjalan} hr)</div>
+                  <div class="font-semibold text-sky-300">${fmtRpOrTrx(item.akmAktual)}</div>
+                </div>
+                <div class="bg-slate-950/70 rounded-lg p-2 border border-slate-800/80">
+                  <div class="text-slate-400">Selisih</div>
+                  <div class="font-bold text-rose-400">${item.selisih < 0 ? '-' : '+'}${fmtRpOrTrx(Math.abs(item.selisih))}</div>
+                </div>
+                <div class="bg-slate-950/70 rounded-lg p-2 border border-slate-800/80">
+                  <div class="text-slate-400">Ach (vs PAR)</div>
+                  <div class="font-bold ${item.ach >= 100 ? 'text-emerald-400' : item.ach >= 95 ? 'text-sky-400' : 'text-rose-400'}">${formatNum(item.ach, 2)}%</div>
+                </div>
+              </div>
+              <div class="pt-1.5 border-t border-slate-800/80 flex flex-wrap justify-between items-center gap-2 text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold">
+                  Target Perhari (${meta.sisaHari} hr): ${dailyTxt}
+                </span>
+                ${item.ach < 95 && meta.sisaHari > 0 ? `<span class="text-[10px] text-sky-300">Minimal ke 95% (GOOD): ${item.unit === 'Rp' ? 'Rp ' : ''}${formatNum(item.wajibHarian95, 0)}${item.unit === 'Trx' ? ' Trx' : ''}/hr</span>` : ''}
+              </div>
             </div>
-            <div class="text-xs text-slate-400 mt-1">
-              Ach: <strong class="${item.status === 'GOOD' ? 'text-sky-400' : 'text-rose-400'}">${formatNum(item.ach, 2)}%</strong> 
-              ${item.status === 'GOOD' ? `(Dapat ${formatNum(item.poin, 2)} poin proporsional)` : ''} &bull; 
-              Kurang ke 100%: <strong class="text-slate-200">${item.unit === 'Rp' ? 'Rp ' : ''}${formatNum(item.gap100)} ${item.unit === 'Trx' ? 'Trx' : ''}</strong> &bull; 
-              Target Harian: <strong class="text-sky-400">${item.unit === 'Rp' ? 'Rp ' : ''}${formatNum(item.daily100)}/hari</strong>
-            </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
 
       // 2. Generate WhatsApp Text Format
+      const infoSisa = meta.sisaHari > 0 ? `Sisa ${meta.sisaHari} hari` : 'Hari terakhir bulan ini';
+      const parBesokNote = meta.sisaHari > 0 ? ` | Besok ${formatNum(meta.parPctBesok, 2)}%` : '';
+
       let listTidakDapat = '';
-      if (notFullItems.length === 0) {
-        listTidakDapat = '1. Nihil (Semua kriteria sudah mencapai ≥100% / poin penuh)\n';
+      if (notFullPoinItems.length === 0) {
+        listTidakDapat = activeItems.length === 0
+          ? '1. Belum ada data target aktif\n'
+          : '1. Nihil (Semua kriteria aktif sudah ON PAR ≥100% / poin penuh)\n';
       } else {
-        notFullItems.forEach((item, idx) => {
-          const gapText = item.unit === 'Rp'
-            ? `kurang Rp ${formatNum(item.gap95)} ke 95% / kurang Rp ${formatNum(item.gap100)} ke 100%`
-            : `kurang ${formatNum(item.gap100)} transaksi untuk tembus 100%`;
-          const statusNote = item.status === 'GOOD' 
-            ? `baru masuk GOOD proporsional ${formatNum(item.poin, 2)} poin, ` 
-            : '';
-          listTidakDapat += `${idx + 1}. ${item.id}. ${item.name} (kurang ${formatNum(item.unearnedPoin, 2)} poin) – Ach ${formatNum(item.ach, 2)}% (${statusNote}${gapText})\n`;
+        notFullPoinItems.forEach((item, idx) => {
+          const fmtU = (v) => item.unit === 'Rp' ? `Rp ${formatNum(Math.round(v), 0)}` : `${formatExactNum(Number(v.toFixed(2)))} trx`;
+          const statusNote = item.status === 'GOOD' ? `GOOD proporsional ${formatNum(item.poin, 2)} poin, ` : '';
+          listTidakDapat += `${idx + 1}. ${item.id}. ${item.name} (kurang ${formatNum(item.unearnedPoin, 2)} poin) – Ach ${formatNum(item.ach, 2)}% (${statusNote}Akm ${fmtU(item.akmAktual)} / Target 1 Bln ${fmtU(item.target1Bln)}, Selisih ${fmtU(item.selisih)})\n`;
         });
       }
 
       let listDikejar = '';
       if (priorityItems.length === 0) {
-        listDikejar = '1. Meningkatkan kategori BEST menjadi EXCELLENT (Ach ≥150%)\n';
+        listDikejar = '1. Mempertahankan posisi ON PAR (100%) dan mendorong kategori BEST menjadi EXCELLENT (Ach ≥150%)\n';
       } else {
         priorityItems.forEach((item, idx) => {
-          const dailyText = item.unit === 'Rp' ? `Rp ${formatNum(item.daily100)}/hari` : `${formatNum(item.daily100)} trx/hari`;
-          listDikejar += `${idx + 1}. ${item.id}. ${item.name} (+${formatNum(item.unearnedPoin, 2)} poin) – Target harian ${dailyText}\n`;
+          const fmtDaily = meta.sisaHari > 0
+            ? (item.unit === 'Rp'
+                ? `*Rp ${formatNum(item.wajibHarian, 0)}/hari* (Selisih ÷ ${meta.sisaHari} = ${formatNum(item.targetPerHari, 3)})`
+                : `*${formatNum(item.wajibHarian, 0)} trx/hari* (Selisih ÷ ${meta.sisaHari} = ${formatNum(item.targetPerHari, 3)})`)
+            : `Hari terakhir, kurang ${item.unit === 'Rp' ? 'Rp ' : ''}${formatNum(Math.abs(item.selisih), 0)}`;
+          listDikejar += `${idx + 1}. ${item.id}. ${item.name} (+${formatNum(item.unearnedPoin, 2)} poin) – Target Perhari: ${fmtDaily}\n`;
         });
       }
 
       let listPerbaikan = '';
-      const activeStrategies = priorityItems.length > 0 ? priorityItems : items.slice(0, 4);
+      const activeStrategies = priorityItems.length > 0 ? priorityItems : activeItems.slice(0, 4);
       activeStrategies.forEach((item, idx) => {
         const strat = strategies[item.name] || `Maksimalkan penawaran dan ketersediaan stok untuk mengejar target ${item.name}.`;
         listPerbaikan += `${idx + 1}. Fokus ${item.name}: ${strat}\n`;
@@ -409,24 +719,25 @@
 
       let komitmenTambah = 0;
       let komitmenNama = [];
-      priorityItems.forEach(item => {
-        if (item.ach >= 75 || item.gap100 <= (item.target * 0.35)) {
+      notFullPoinItems.forEach(item => {
+        if (item.ach >= 75) {
           komitmenTambah += item.unearnedPoin;
           komitmenNama.push(`${item.name} (+${formatNum(item.unearnedPoin, 2)})`);
         }
       });
 
-      if (komitmenTambah === 0 && priorityItems.length > 0) {
-        priorityItems.slice(0, 2).forEach(item => {
+      if (komitmenTambah === 0 && notFullPoinItems.length > 0) {
+        notFullPoinItems.slice(0, 2).forEach(item => {
           komitmenTambah += item.unearnedPoin;
           komitmenNama.push(`${item.name} (+${formatNum(item.unearnedPoin, 2)})`);
         });
       }
 
-      const targetTotalPoin = Math.min(meta.totalContrib, meta.totalPoin + komitmenTambah);
+      const targetTotalPoin = Math.min(meta.activeContrib, meta.totalPoin + komitmenTambah);
 
       const waText = `*KPI ${meta.namaBulan}*
-Update tgl: ${meta.formattedDate} (Sisa ${meta.sisaHari} hari)
+Update tgl: ${meta.formattedDate} (Berjalan ${meta.hariBerjalan}/${meta.hariKerja} hr | ${infoSisa})
+% PAR Ideal: ${formatNum(meta.parPct, 2)}%${parBesokNote} | ON PAR: ${meta.onParCount}/${meta.activeCount}
 Toko: ${meta.namaToko}
 
 *TTL POINT*
@@ -437,7 +748,7 @@ Kpi proses: ${meta.kpiProses}
 Point yg TDK dpat apa ❓
 ${listTidakDapat.trim()}
 
-Point KPI ACH apa yg akan d kejar untuk dpt point❓
+Point KPI ACH yg di kejar & Target Perhari (Selisih ÷ Sisa Hari)❓
 ${listDikejar.trim()}
 
 Analisa perbaikn apa yg akan d lakukan agar KPI ACH dpt point sampai hari kamis Minggu depan:
@@ -454,7 +765,8 @@ Target Tambahan: +${formatNum(komitmenTambah, 2)} poin (${komitmenNama.length > 
       const textarea = document.getElementById('waReportOutput');
       textarea.select();
       textarea.setSelectionRange(0, 99999);
-      navigator.clipboard.writeText(textarea.value).then(() => {
+
+      const onSuccess = () => {
         const btn = document.getElementById('btnCopy');
         const originalHtml = btn.innerHTML;
         btn.innerHTML = '<span>✅</span> Tersalin!';
@@ -463,7 +775,17 @@ Target Tambahan: +${formatNum(komitmenTambah, 2)} poin (${komitmenNama.length > 
           btn.innerHTML = originalHtml;
           btn.classList.replace('bg-sky-600', 'bg-emerald-600');
         }, 2000);
-      });
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textarea.value).then(onSuccess).catch(() => {
+          document.execCommand('copy');
+          onSuccess();
+        });
+      } else {
+        document.execCommand('copy');
+        onSuccess();
+      }
     }
 
     function resetForm() {
@@ -473,21 +795,25 @@ Target Tambahan: +${formatNum(komitmenTambah, 2)} poin (${komitmenNama.length > 
     }
 
     function loadPreset(type) {
-      if (type === 'latest') {
+      document.getElementById('modeInput').value = 'spd';
+      prevMode = 'spd';
+      if (type === 'gambar19') {
+        document.getElementById('tglUpdate').value = '2026-12-19';
+        document.getElementById('hariBerjalan').value = 19;
+        document.getElementById('hariKerja').value = 31;
+        kpiItems = JSON.parse(JSON.stringify(presetGambar19));
+      } else if (type === 'data09') {
         document.getElementById('tglUpdate').value = '2026-12-09';
-        kpiItems = [
-          { id: 'A', name: 'DRY OFFLINE', unit: 'Rp', contrib: 82.31, target: 8553140, actual: 7872900 },
-          { id: 'B', name: 'FOOD OFFLINE', unit: 'Rp', contrib: 11.43, target: 1118180, actual: 974719 },
-          { id: 'C', name: 'DRY ONLINE', unit: 'Rp', contrib: 3.25, target: 338039, actual: 313148 },
-          { id: 'D', name: 'FOOD ONLINE', unit: 'Rp', contrib: 1.00, target: 110420, actual: 63423 },
-          { id: 'E', name: 'VIRTUAL MARGIN BASE', unit: 'Rp', contrib: 1.00, target: 101917, actual: 9892 },
-          { id: 'F', name: 'VIRTUAL FEE BASE', unit: 'Trx', contrib: 1.00, target: 44, actual: 42 }
-        ];
-        renderTable();
-        calculateAll();
+        document.getElementById('hariBerjalan').value = 9;
+        document.getElementById('hariKerja').value = 31;
+        kpiItems = JSON.parse(JSON.stringify(presetData09));
       }
+      renderTable();
+      calculateAll();
     }
 
+    // Inisialisasi
+    loadState();
     renderTable();
     calculateAll();
   </script>
